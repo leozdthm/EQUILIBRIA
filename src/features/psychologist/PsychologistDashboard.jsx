@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useAuth } from './features/auth/AuthContext';
-import logo from './assets/logo.jpeg';
+import { useAuth } from '../auth/AuthContext';
+import logo from '../../assets/logo.jpeg';
 
 function PsychologistDashboard() {
   const { user, logout } = useAuth();
