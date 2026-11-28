@@ -1,8 +1,6 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-// 1. Crear el Contexto
-const AuthContext = createContext();
+import { AuthContext } from './useAuth';
 
 // Datos de usuario falsos para la simulación
 const MOCK_USERS_INITIAL = {
@@ -54,9 +52,4 @@ export function AuthProvider({ children }) {
   const value = { user, login, logout, register };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-// 3. Crear un hook para consumir el contexto fácilmente
-export function useAuth() {
-  return useContext(AuthContext);
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/useAuth';
 import logo from '../../shared/assets/logo.jpeg';
 
 function PsychologistDashboard() {
