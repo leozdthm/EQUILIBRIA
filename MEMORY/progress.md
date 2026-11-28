@@ -9,11 +9,12 @@
 - Creadas `supabase/`, `tests/` y `docs/` con `.gitkeep`.
 - Actualizados `AGENTS.md`, `MEMORY/decisions.md` y la ruta del logo en `MEMORY/design.md`.
 - Fase 2 del rediseño visual en `feature/rediseno-visual`: tokens CSS, fuentes autoalojadas, `lucide-react` y componentes compartidos en `src/shared/components/`. Continúan las fases 3, 4 y 5.
+- Fase 3 del rediseño visual: inicio rehecho con las secciones de `MEMORY/context.md`, aviso fijo de crisis, hueco pendiente para imágenes y contenido inventado eliminado.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
 - Registrar las funcionalidades nuevas (videollamadas y asistente de IA) y aclarar los puntos por confirmar.
-- Fase 3: rediseñar el inicio y detenerse para revisión antes de las fases 4 y 5.
+- Revisión del usuario sobre el inicio rediseñado antes de continuar con las fases 4 y 5.
 
 ## Pendiente (en orden)
 1. Preparar los prompts para el agente del rediseño del sitio (incluye las pantallas nuevas).
@@ -32,6 +33,13 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 
+## Verificación de la Fase 3 del rediseño (2026-11-27)
+- `npm run lint`: correcto, sin errores ni advertencias.
+- `npm run build`: correcto (2202 módulos transformados, `✓ built in 14.03s`). `HeroVisual` sale en un chunk propio de 2,48 kB (0,93 kB gzip).
+- `npm run dev` + Chrome headless a 390 × 844 y 1440 × 900: sin desplazamiento horizontal, logo cargado, cabecera `sticky`, aviso de crisis `fixed` con “por confirmar con el cliente”, seis tarjetas de servicios/alianzas, tres pasos y hueco “Pendiente” para imágenes. Sin errores en consola.
+- No aparecieron en el texto las cifras, testimonios, credenciales, nombre de la psicóloga ni “911” del prototipo anterior.
+- Con `prefers-reduced-motion: reduce`, no se monta el visual 3D: queda la alternativa estática y `scroll-behavior: auto`.
+
 ## Verificación de la Fase 2 del rediseño (2026-11-27)
 - `npm run lint`: correcto, sin errores ni advertencias.
 - `npm run build`: correcto (55 módulos transformados, `✓ built in 1.91s`).
@@ -44,6 +52,7 @@
 - `npm run dev` recorrido en Chrome headless: inicio y login cargan con el logo; login como `paciente@equilibria.com` abre `/dashboard-paciente` y login como `luisa@equilibria.com` abre `/dashboard-psicologa`; `/register` muestra el formulario y lo envía, pero no redirige por la lógica previa del prototipo (`register` llama a `login` con `users` aún no actualizado); `/dashboard-paciente` sin sesión redirige a `/login`. Sin errores en consola.
 
 ## Errores
+- **Fallo transitorio del script headless de verificación del inicio.** Causa: una evaluación de `Runtime.evaluate` se ejecutó antes de que el documento estuviera listo y solo devolvía `Uncaught`, sin detalle. Solución: mostrar `exceptionDetails.exception.description`, esperar la navegación y repetir las mediciones; la verificación final quedó sin errores en consola.
 - **Errores de lint al crear los componentes compartidos.** Causa: los alias de JSX (`as: Component` en `Button`/`Card` y `as: Heading` en `SectionHeading`) no se contabilizan como uso para `no-unused-vars`, y `HeroVisual` llamaba a `setIsActive` de forma síncrona dentro de un efecto (`react-hooks/set-state-in-effect`). Solución: construir los elementos con `createElement` y derivar `active` del estado inicial y de `matchMedia`, dejando los `setState` solo en callbacks del `IntersectionObserver` y del cambio de preferencia de movimiento. `npm run lint` terminó sin errores.
 - **Build roto al mover los paneles.** Causa: `PatientDashboard.jsx` y `PsychologistDashboard.jsx` seguían importando `./features/auth/AuthContext` desde `src/features/*`. Solución: cambiar la ruta a `../auth/AuthContext`; `npm run build` volvió a pasar.
 - **Error de ESLint preexistente en `AuthContext.jsx:60`.** Causa: la regla `react-refresh/only-export-components` marca el export de `useAuth` junto al componente; se reproduce con el archivo original de `main`. Solución: pendiente, fuera de alcance de este refactor (requiere separar el hook o cambiar la configuración de ESLint).

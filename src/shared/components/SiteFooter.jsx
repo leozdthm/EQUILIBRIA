@@ -2,7 +2,7 @@ import Icon from './Icon';
 import logo from '../assets/logo.jpeg';
 
 function SiteFooter({
-  emergencyLine = 'Por confirmar con el cliente',
+  emergencyLine = 'por confirmar con el cliente',
   links = [],
   className = '',
 }) {
