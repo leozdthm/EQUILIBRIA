@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import logo from '../../assets/logo.jpeg';
+import logo from '../../shared/assets/logo.jpeg';
 
 function RegisterPage() {
   const [email, setEmail] = useState('');

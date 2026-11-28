@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
-import logo from '../../assets/logo.jpeg';
+import logo from '../../shared/assets/logo.jpeg';
 
 function PatientDashboard() {
   const [reason, setReason] = useState('');
