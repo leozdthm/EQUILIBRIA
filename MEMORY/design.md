@@ -17,11 +17,27 @@ El diseño actual del sitio es genérico y simple; el rediseño está pendiente.
 - Accesibilidad: legible en celular, buen contraste, textos claros en español.
 - Privacidad visible: nunca mostrar datos reales de pacientes en pantallas de ejemplo.
 
-## Paleta de colores
-Por definir.
+## Paleta de colores (propuesta, pendiente de aprobación)
+- Navy profundo `#0E2432`: base oscura de contraste (encabezados, secciones destacadas, pie de página).
+- Texto principal `#1C2529`.
+- Azul acero `#365B72`: botones y enlaces principales, con texto blanco.
+- Azul niebla `#CBD9E5` y fondos `#F7F9FB` / `#FFFFFF`: tonos claros base.
+- Azul cielo `#97C1DD`: acentos suaves.
+- Rosa difuminado `#F2C9DD`: fondos de tarjetas, degradados suaves y brillos. Solo decorativo: nunca para texto sobre fondo claro; el texto sobre rosa va en navy.
+- Orquídea `#D98BC4`: acento intermedio en ilustraciones y degradados.
+- Neón, solo en detalles y sobre navy: cian `#3DDCFF` y rosa `#FF5CB8` (brillos, hover, indicadores).
+- Asistente de IA: degradado de cian neón a rosa difuminado.
+- Regla: tonos claros dominantes, contrastes oscuros y neón en dosis pequeñas. El rosa no debe dominar ninguna pantalla ni usarse en bloques planos grandes.
+- Colores de estado (éxito, aviso, error): por definir con contraste mínimo AA.
+
+## Movimiento y 3D
+- El movimiento es lento y suave; todo se desactiva con `prefers-reduced-motion`.
+- Micro-interacciones en CSS en botones, tarjetas y secciones al hacer scroll.
+- Iconos SVG de un solo set coherente en todo el sitio.
+- Un único elemento 3D protagonista en el inicio, que reacciona al cursor o al giro del celular; carga diferida y alternativa estática en equipos lentos o con movimiento reducido.
 
 ## Tipografía
-Por definir.
+
 
 ## Componentes y diseño de pantallas
 Por definir. Pantallas existentes: inicio, login, registro, panel de paciente, panel de psicólogo. Pantallas nuevas previstas: sala de videollamada, chat con el asistente de IA, cuestionarios antes y después de la consulta, y panel del administrador.
