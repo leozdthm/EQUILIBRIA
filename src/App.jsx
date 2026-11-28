@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
-import LandingPage from './LandingPage'
+import LandingPage from './features/landing/LandingPage'
 import LoginPage from './features/auth/LoginPage'
 import PatientDashboard from './PatientDashboard'
 import PsychologistDashboard from './PsychologistDashboard'
