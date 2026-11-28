@@ -1,11 +1,11 @@
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
-import LandingPage from './features/landing/LandingPage'
-import LoginPage from './features/auth/LoginPage'
-import PatientDashboard from './features/patient/PatientDashboard'
-import PsychologistDashboard from './features/psychologist/PsychologistDashboard'
-import RegisterPage from './features/auth/RegisterPage'
-import ProtectedRoute from './features/auth/ProtectedRoute'
+import LandingPage from '../features/landing/LandingPage'
+import LoginPage from '../features/auth/LoginPage'
+import PatientDashboard from '../features/patient/PatientDashboard'
+import PsychologistDashboard from '../features/psychologist/PsychologistDashboard'
+import RegisterPage from '../features/auth/RegisterPage'
+import ProtectedRoute from '../features/auth/ProtectedRoute'
 
 function App() {
   return (
