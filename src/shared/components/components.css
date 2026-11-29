@@ -67,6 +67,12 @@
 .ui-button--lg { padding: var(--space-4) var(--space-7); font-size: var(--text-lg); }
 .ui-button--full { width: 100%; }
 .ui-button:active { transform: translateY(0); }
+.ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
 
 /* Tarjeta */
 .ui-card {
@@ -164,6 +170,8 @@
 .ui-badge--info { background: var(--color-sky); color: var(--color-navy); }
 .ui-badge--example { background: var(--color-warning-soft); color: var(--color-warning); }
 .ui-badge--success { background: var(--color-success-soft); color: var(--color-success); }
+.ui-badge--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-badge--error { background: var(--color-error-soft); color: var(--color-error); }
 
 /* Encabezado de sección */
 .ui-section-heading {

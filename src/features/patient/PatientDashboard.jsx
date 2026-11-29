@@ -1,243 +1,263 @@
-import React, { useState } from 'react';
-import { useAuth } from '../auth/useAuth';
+import { useState } from 'react';
+import Badge from '../../shared/components/Badge';
+import Button from '../../shared/components/Button';
+import Card from '../../shared/components/Card';
+import Field from '../../shared/components/Field';
+import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
+import { useAuth } from '../auth/useAuth';
+
+const TABS = [
+  { id: 'summary', label: 'Resumen', icon: 'dashboard' },
+  { id: 'request', label: 'Solicitar cita', icon: 'calendar' },
+  { id: 'history', label: 'Historial', icon: 'history' },
+  { id: 'meet', label: 'Sala virtual', icon: 'video' },
+];
+
+const STATS = [
+  { id: 'next', label: 'Próxima sesión', value: '20 Nov, 10:00 AM', detail: 'Con profesional de ejemplo', icon: 'calendarCheck' },
+  { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
+  { id: 'progress', label: 'Progreso', value: '78%', detail: 'Mejorando semana a semana', icon: 'heartPulse' },
+  { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
+];
+
+const QUICK_ACTIONS = [
+  { id: 'breath', title: 'Respira', detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estrés.', icon: 'heartPulse' },
+  { id: 'journal', title: 'Registro diario', detail: 'Escribe cómo te sientes hoy para darle seguimiento a tu estado.', icon: 'file' },
+  { id: 'tip', title: 'Consejo del día', detail: 'Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.', icon: 'sparkles' },
+];
+
+function statusTone(status) {
+  if (status === 'Confirmada') return 'success';
+  if (status === 'Pendiente') return 'warning';
+  if (status === 'Solicitada') return 'info';
+  return 'neutral';
+}
 
 function PatientDashboard() {
   const [reason, setReason] = useState('');
-  const [activeTab, setActiveTab] = useState('summary'); // Tabs: summary, request, history, meet
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Estado para menú móvil
-  // Estado simulado para mostrar el historial de citas
+  const [activeTab, setActiveTab] = useState('summary');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [appointments, setAppointments] = useState([
-    { id: 1, date: '2024-06-15 10:00 AM', status: 'Confirmada', notes: 'Sesión regular de seguimiento', psychologist: 'Dra. María López', type: 'Presencial' },
-    { id: 2, date: '2024-06-22 04:00 PM', status: 'Confirmada', notes: 'Terapia cognitivo-conductual para ansiedad', psychologist: 'Dra. María López', type: 'Virtual' },
-    { id: 3, date: '2024-06-29 02:00 PM', status: 'Pendiente', notes: 'Revisión mensual y evaluación de progreso', psychologist: 'Dra. María López', type: 'Virtual' },
-    { id: 4, date: '2024-05-18 11:30 AM', status: 'Completada', notes: 'Primera consulta - evaluación inicial', psychologist: 'Dra. María López', type: 'Virtual' },
-    { id: 5, date: '2024-05-25 03:00 PM', status: 'Completada', notes: 'Seguimiento y plan de tratamiento', psychologist: 'Dra. María López', type: 'Presencial' },
+    { id: 1, date: '2024-06-15 10:00 AM', status: 'Confirmada', notes: 'Sesión regular de seguimiento', psychologist: 'Profesional de ejemplo', type: 'Presencial' },
+    { id: 2, date: '2024-06-22 04:00 PM', status: 'Confirmada', notes: 'Terapia cognitivo-conductual para ansiedad', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
+    { id: 3, date: '2024-06-29 02:00 PM', status: 'Pendiente', notes: 'Revisión mensual y evaluación de progreso', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
+    { id: 4, date: '2024-05-18 11:30 AM', status: 'Completada', notes: 'Primera consulta - evaluación inicial', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
+    { id: 5, date: '2024-05-25 03:00 PM', status: 'Completada', notes: 'Seguimiento y plan de tratamiento', psychologist: 'Profesional de ejemplo', type: 'Presencial' },
   ]);
   const { user, logout } = useAuth();
 
   const handleSubmit = (event) => {
-    event.preventDefault(); // Previene que la página se recargue al enviar el formulario
-    
+    event.preventDefault();
+
     const newAppointment = {
       id: Date.now(),
       date: 'Por confirmar',
       status: 'Solicitada',
-      notes: reason
+      notes: reason,
     };
 
     setAppointments([newAppointment, ...appointments]);
     alert('Tu solicitud ha sido enviada. La psicóloga confirmará la fecha pronto.');
-    setReason(''); // Limpia el campo de texto después de enviar
+    setReason('');
   };
 
   return (
-    <div className="dashboard-container">
-      {/* --- ASIDE: MENÚ LATERAL --- */}
-      {/* Overlay para cerrar menú al hacer clic fuera en móvil */}
+    <div className="dashboard-page">
       {isSidebarOpen && (
-        <div 
-          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 40 }}
+        <button
+          type="button"
+          className="dashboard-page__scrim"
+          aria-label="Cerrar menú del panel"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
-      
-      <aside className={`dashboard-aside ${isSidebarOpen ? 'open' : ''}`}>
-        <div className="logo-area" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
-            <img src={logo} alt="Equilibria logo" style={{ width: 42, height: 42, borderRadius: 14, objectFit: 'cover', boxShadow: '0 16px 30px -18px rgba(124,58,237,0.9)' }} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-              <span style={{ fontWeight: 800, fontSize: '1rem', color: '#111827' }}>Equilibria</span>
-              <span style={{ fontSize: '0.8rem', color: '#6b7280' }}>Salud mental</span>
-            </div>
-          </div>
-          {/* Botón cerrar en móvil */}
-          <span style={{ fontSize: '1.2rem', cursor: 'pointer', display: window.innerWidth < 768 ? 'block' : 'none' }} onClick={() => setIsSidebarOpen(false)}>✕</span>
+
+      <aside className={`dashboard-page__sidebar ${isSidebarOpen ? 'is-open' : ''}`}>
+        <div className="dashboard-page__brand">
+          <span className="dashboard-page__logo-chip">
+            <img src={logo} alt="Logo de EquilibrIA" />
+          </span>
+          <span className="dashboard-page__brand-text">
+            <strong>EquilibrIA</strong>
+            <small>Salud mental</small>
+          </span>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="dashboard-page__sidebar-close"
+            aria-label="Cerrar menú del panel"
+            onClick={() => setIsSidebarOpen(false)}
+          >
+            <Icon name="x" size={18} />
+          </Button>
         </div>
-        <nav className="nav-menu">
-          <button 
-            className={`nav-item ${activeTab === 'summary' ? 'active' : ''}`} 
-            onClick={() => { setActiveTab('summary'); setIsSidebarOpen(false); }}>
-            🏠 Resumen
-          </button>
-          <button 
-            className={`nav-item ${activeTab === 'request' ? 'active' : ''}`} 
-            onClick={() => { setActiveTab('request'); setIsSidebarOpen(false); }}>
-            📅 Solicitar Cita
-          </button>
-          <button 
-            className={`nav-item ${activeTab === 'history' ? 'active' : ''}`} 
-            onClick={() => { setActiveTab('history'); setIsSidebarOpen(false); }}>
-            📂 Historial
-          </button>
-          <button 
-            className={`nav-item ${activeTab === 'meet' ? 'active' : ''}`} 
-            onClick={() => { setActiveTab('meet'); setIsSidebarOpen(false); }}>
-            🎥 Sala Virtual
-          </button>
+
+        <nav id="menu-paciente" className="dashboard-page__nav" aria-label="Secciones del panel del paciente">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`dashboard-page__nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
+              onClick={() => { setActiveTab(tab.id); setIsSidebarOpen(false); }}
+            >
+              <Icon name={tab.icon} size={18} />
+              <span>{tab.label}</span>
+              {tab.id === 'meet' && <Badge tone="example">Próximamente</Badge>}
+            </button>
+          ))}
         </nav>
-        <div style={{ marginTop: 'auto' }}>
-           <button onClick={logout} style={{ width: '100%', background: '#fee2e2', color: '#b91c1c', border: 'none' }}>Cerrar Sesión</button>
-        </div>
+
+        <Button variant="secondary" className="dashboard-page__logout" onClick={logout}>
+          <Icon name="logout" size={18} /> Cerrar sesión
+        </Button>
       </aside>
 
-      {/* --- HEADER: BARRA SUPERIOR --- */}
-      <header className="dashboard-header">
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <button className="mobile-menu-btn" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
-            ☰
-          </button>
-          <h2 style={{ margin: 0, fontSize: '1.2rem', color: '#374151' }}>Panel del Paciente</h2>
+      <header className="dashboard-page__topbar">
+        <div className="dashboard-page__topbar-left">
+          <Button
+            variant="secondary"
+            size="sm"
+            className="dashboard-page__menu"
+            aria-label="Abrir menú del panel"
+            aria-expanded={isSidebarOpen}
+            aria-controls="menu-paciente"
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          >
+            <Icon name="menu" size={20} />
+          </Button>
+          <span className="dashboard-page__topbar-title">Panel del paciente</span>
         </div>
-        
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ textAlign: 'right' }}>
-            <span style={{ display: 'block', fontWeight: 'bold', fontSize: '0.9rem' }} className="user-email-header">
-              {user?.email?.split('@')[0]}
-            </span>
-            <span style={{ fontSize: '0.8rem', color: '#10b981' }}>● En línea</span>
-          </div>
-          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#ddd' }}></div>
+        <div className="dashboard-page__user">
+          <span className="dashboard-page__user-email">{user?.email?.split('@')[0]}</span>
+          <span className="dashboard-page__user-state">
+            <span className="dashboard-page__dot" aria-hidden="true" /> En línea
+          </span>
+          <span className="dashboard-page__avatar" aria-hidden="true"><Icon name="user" size={18} /></span>
         </div>
       </header>
 
-      {/* --- MAIN: CONTENIDO DINÁMICO --- */}
-      <main className="dashboard-main">
-        
-        {/* VISTA: RESUMEN / DASHBOARD */}
+      <main id="contenido" className="dashboard-page__main">
         {activeTab === 'summary' && (
-          <div className="dash-card dashboard-hero animate-fade-in">
-            <div className="hero-top">
+          <Card className="dashboard-page__hero">
+            <div className="dashboard-page__hero-head">
               <div>
-                <span className="eyebrow">Panel paciente</span>
-                <h1 style={{ margin: '0.4rem 0 0.8rem' }}>Bienvenido de nuevo, {user?.email?.split('@')[0]}</h1>
+                <span className="dashboard-page__eyebrow">Panel paciente</span>
+                <h1>Bienvenido de nuevo, {user?.email?.split('@')[0]}</h1>
                 <p>Tu espacio para gestionar citas, sentirte acompañado y ver tu progreso en salud mental.</p>
               </div>
-              <button className="primary-button hero-cta">Ir a mi próxima sesión</button>
+              <Button variant="secondary" disabled>
+                Ir a mi próxima sesión
+              </Button>
             </div>
 
-            <div className="hero-grid">
-              <div className="dashboard-stat-card">
-                <span>Próxima sesión</span>
-                <strong>20 Nov, 10:00 AM</strong>
-                <p>Con la Dra. Luisa Perez</p>
-              </div>
-              <div className="dashboard-stat-card">
-                <span>Estado</span>
-                <strong>Activo</strong>
-                <p>Última sesión completada con éxito</p>
-              </div>
-              <div className="dashboard-stat-card">
-                <span>Progreso</span>
-                <strong>78%</strong>
-                <p>Mejorando semana a semana</p>
-              </div>
-              <div className="dashboard-stat-card">
-                <span>Motivación</span>
-                <strong>Fantástico</strong>
-                <p>Revisa tus prácticas recomendadas</p>
-              </div>
+            <div className="dashboard-page__example">
+              <Badge tone="example" icon="alert">Datos ficticios</Badge>
+              <p>Los valores de este resumen son de ejemplo y no corresponden a información real.</p>
             </div>
 
-            <div className="quick-actions-grid">
-              <div className="quick-action-card">
-                <h3>Respira</h3>
-                <p>Ejercicio de 2 minutos para calmar la mente y bajar el estrés.</p>
-              </div>
-              <div className="quick-action-card">
-                <h3>Registro diario</h3>
-                <p>Escribe cómo te sientes hoy para darle seguimiento a tu estado.</p>
-              </div>
-              <div className="quick-action-card">
-                <h3>Consejo del día</h3>
-                <p>Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.</p>
-              </div>
+            <div className="dashboard-page__grid">
+              {STATS.map((stat) => (
+                <article key={stat.id} className="ui-card ui-card--soft dashboard-page__stat">
+                  <span className="dashboard-page__stat-icon"><Icon name={stat.icon} size={18} /></span>
+                  <span className="dashboard-page__stat-label">{stat.label}</span>
+                  <strong>{stat.value}</strong>
+                  <p>{stat.detail}</p>
+                </article>
+              ))}
             </div>
-          </div>
+
+            <h2 className="dashboard-page__subheading">Accesos rápidos</h2>
+            <div className="dashboard-page__grid">
+              {QUICK_ACTIONS.map((action) => (
+                <article key={action.id} className="ui-card dashboard-page__quick">
+                  <span className="dashboard-page__stat-icon"><Icon name={action.icon} size={18} /></span>
+                  <h3>{action.title}</h3>
+                  <p>{action.detail}</p>
+                </article>
+              ))}
+            </div>
+          </Card>
         )}
 
-        {/* VISTA: SOLICITAR CITA */}
         {activeTab === 'request' && (
-          <div className="dash-card animate-fade-in request-panel">
-            <div className="panel-header">
+          <Card>
+            <div className="dashboard-page__panel-head">
               <div>
+                <span className="dashboard-page__eyebrow">Nueva solicitud</span>
                 <h2>Solicitar cita</h2>
                 <p>Cuéntanos brevemente cómo te sientes o el motivo de la consulta.</p>
               </div>
-              <span className="pill-tag">Rápido y seguro</span>
+              <Badge tone="info" icon="lock">Rápido y seguro</Badge>
             </div>
-            <form onSubmit={handleSubmit} className="request-form">
-              <textarea
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-                placeholder="Ej: Hola doctora, me gustaría agendar para..."
-                rows="6"
+            <form className="dashboard-page__form" onSubmit={handleSubmit}>
+              <Field
+                label="Motivo de la consulta"
+                hint="Este prototipo no envía información a un servidor."
                 required
-              />
-              <button type="submit" className="primary-button full-width">Enviar solicitud</button>
+              >
+                <textarea
+                  value={reason}
+                  onChange={(event) => setReason(event.target.value)}
+                  placeholder="Ej: Hola doctora, me gustaría agendar para..."
+                  rows="6"
+                  required
+                />
+              </Field>
+              <Button type="submit" fullWidth>
+                <Icon name="calendarCheck" size={18} /> Enviar solicitud
+              </Button>
             </form>
-          </div>
+          </Card>
         )}
 
-        {/* VISTA: HISTORIAL */}
         {activeTab === 'history' && (
-          <div className="dash-card animate-fade-in">
-            <div className="panel-header">
+          <Card>
+            <div className="dashboard-page__panel-head">
               <div>
+                <span className="dashboard-page__eyebrow">Seguimiento</span>
                 <h2>Mis citas</h2>
                 <p>Revisa tu historial y el estado de cada sesión.</p>
               </div>
-              <span className="pill-tag">{appointments.length} registros</span>
+              <Badge tone="example">{appointments.length} registros ficticios</Badge>
             </div>
-            <div className="appointments-list">
+            <div className="dashboard-page__list">
               {appointments.length === 0 ? (
                 <p>No tienes citas programadas.</p>
               ) : (
                 appointments.map((app) => (
-                  <div key={app.id} className="appointment-card" style={{ borderLeftColor: app.status === 'Confirmada' ? 'var(--primary-purple)' : app.status === 'Completada' ? '#10b981' : '#f59e0b' }}>
-                    <div className="appointment-header">
+                  <article key={app.id} className="ui-card ui-card--soft dashboard-page__appointment">
+                    <div className="dashboard-page__appointment-head">
                       <div>
-                        <span className="appointment-date">{app.date}</span>
-                        <div className="appointment-meta">{app.psychologist} • {app.type}</div>
+                        <span className="dashboard-page__appointment-date">{app.date}</span>
+                        <span className="dashboard-page__appointment-meta">
+                          {app.psychologist} · {app.type}
+                        </span>
                       </div>
-                      <span className={`status-chip ${app.status.toLowerCase()}`}>{app.status.toUpperCase()}</span>
+                      <Badge tone={statusTone(app.status)}>{app.status}</Badge>
                     </div>
-                    <p className="appointment-notes">{app.notes}</p>
-                  </div>
+                    <p className="dashboard-page__appointment-notes">{app.notes}</p>
+                  </article>
                 ))
               )}
             </div>
-          </div>
+          </Card>
         )}
 
-        {/* VISTA: SALA VIRTUAL (MEET) */}
         {activeTab === 'meet' && (
-          <div className="dash-card animate-fade-in">
-            <div className="panel-header">
-              <div>
-                <h2>Consultorio virtual</h2>
-                <p>Prepárate para tu próxima sesión online con toda la información importante.</p>
-              </div>
-              <span className="pill-tag">Listo en 5 min</span>
-            </div>
-            <div className="virtual-meet-box">
-              <div className="virtual-icon">📹</div>
-              <h3>Tu sesión con la Dra. López</h3>
-              <p className="virtual-status">Estado: <strong>Esperando al anfitrión...</strong></p>
-              <div className="virtual-controls">
-                <button disabled>Cámara: ON</button>
-                <button disabled>Micrófono: ON</button>
-              </div>
-              <button className="primary-button">Unirse a la videollamada</button>
-            </div>
-          </div>
+          <Card tone="navy" className="dashboard-page__soon-panel">
+            <span className="dashboard-page__soon-icon"><Icon name="video" size={32} /></span>
+            <h2>Consultorio virtual</h2>
+            <p>Prepárate para tu próxima sesión online con toda la información importante.</p>
+            <Badge tone="example">Próximamente</Badge>
+            <Button variant="secondary" disabled>Unirse a la videollamada</Button>
+          </Card>
         )}
-
       </main>
 
-      {/* --- FOOTER --- */}
-      <footer className="dashboard-footer">
-        © 2024 Equilibria Salud Mental. Desarrollado por Oscar Nova. En caso de emergencia llamar al 911.
+      <footer className="dashboard-page__footer">
+        © 2026 EquilibrIA · Línea de emergencia: por confirmar con el cliente
       </footer>
     </div>
   );

@@ -14,16 +14,17 @@
 - Fase 3b del rediseño visual: cabecera fija con accesos siempre visibles, menú móvil accesible, resaltado de sección activa, “Saltar al contenido”, “Volver arriba” y pie con columnas, placeholders y crédito a AutoDev.
 - `MEMORY/design.md` se corrigió el 2026-11-28: se restauró desde `main` y se amplió con la sección final “Tokens de diseño (nombres)”; los valores y el motivo de los cambios siguen en `MEMORY/decisions.md`.
 - `AGENTS.md` documenta el uso de `src/shared/assets/brand/`.
-- Fase 4 del rediseño visual: login y registro rediseñados con componentes compartidos, estilos bajo `.auth-page`, datos ficticios marcados y espacios “Próximamente” para video/IA.
+- Fase 4 del rediseño visual: login y registro rediseñados con componentes compartidos, estilos bajo `.auth-page`, datos ficticios marcados y espacios “Próximamente” para video/IA. Aprobada por el usuario; colores de estado confirmados.
+- Fase 5 del rediseño visual: paneles de paciente y psicóloga rediseñados con `Card`, `Field`, `Button`, `Badge` e `Icon`, estilos bajo `.dashboard-page`, datos anonimados y marcados como ficticios, y accesos de video deshabilitados con “Próximamente”.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
 - Registrar las funcionalidades nuevas (videollamadas y asistente de IA) y aclarar los puntos por confirmar.
-- Revisión del usuario de la Fase 4 antes de continuar con la Fase 5.
+- Limpieza final de alias y CSS sin uso, con verificación de las cinco pantallas, antes del reporte final.
 
 ## Pendiente (en orden)
 - Completadas en fases anteriores: “Preparar los prompts para el agente del rediseño del sitio (incluye las pantallas nuevas)”, “Completar `MEMORY/design.md` (paleta, tipografía, componentes)” y “Rediseñar el sitio (el diseño actual es genérico y simple)”.
-1. Fases 4 y 5 del rediseño: login, registro y paneles, tras la revisión de la Fase 3b.
+1. Limpieza de alias de compatibilidad y CSS sin uso (commit aparte) y reporte final.
 2. Backend: login, registro y roles conectados a Supabase.
 3. Definir el diseño técnico de las videollamadas.
 4. Definir el diseño técnico del asistente de IA y cómo lo monitorea el profesional.
@@ -37,6 +38,14 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la Fase 5 del rediseño (2026-11-28)
+- `npm run lint`: correcto, sin errores ni advertencias.
+- `npm run build`: correcto (2204 módulos transformados). JS principal 290,08 kB (90,22 kB gzip); CSS 51,51 kB (11,93 kB gzip).
+- `npm run dev` + Chrome headless a 390 × 844 y 1440 × 900: sin desplazamiento horizontal en los paneles; en escritorio el panel lateral queda fijo en 260 px, el botón de menú se oculta y las tarjetas pasan a cuatro columnas. Sin errores en consola.
+- Panel del paciente: resumen con cuatro métricas y tres accesos rápidos, CTA deshabilitado, aviso “Datos ficticios”; solicitud envía el texto, muestra la alerta original y limpia el campo; el historial pasa de 5 a 6 registros con el nuevo estado “Solicitada”; la sala virtual muestra “Próximamente” y botón deshabilitado.
+- Panel de la psicóloga: métricas 3 / 3 / 2 / 60, solicitudes con nombres anonimados, aceptar reduce la lista a 1 y actualiza la insignia, modales de historial y contacto abren y cierran, y las tres tarjetas del consultorio virtual están deshabilitadas. Se cerró sesión y se entró de nuevo con el otro rol sin incidencias.
+- Los textos del panel ya no contienen nombres de personas del prototipo, “911”, créditos inventados ni salas/grabaciones simuladas. El inicio sigue cargando con su aviso de crisis.
 
 ## Verificación de la Fase 4 del rediseño (2026-11-28)
 - `npm run lint`: correcto, sin errores ni advertencias.
@@ -81,6 +90,8 @@
 - `npm run dev` recorrido en Chrome headless: `/dashboard-paciente` sin sesión redirige a `/login`; login como `paciente@equilibria.com` abre el panel del paciente; login como `luisa@equilibria.com` abre el panel de la psicóloga. Logos cargados y sin errores en consola.
 
 ## Errores
+- **Estilos de los paneles sobrescritos por `components.css` en escritorio.** Causa: `main.jsx` importa `index.css` antes que `components.css`, y reglas como `.ui-button` y `.ui-card` tenían la misma especificidad que las nuevas clases de panel, por lo que el botón de menú seguía visible y las tarjetas conservaban su sombra. Solución: prefijar las reglas afectadas con `.dashboard-page` para subir la especificidad y fijar `width: 260px` al panel lateral en escritorio; se verificó de nuevo a 390 × 844 y 1440 × 900.
+- **Mediciones prematuras en el recorrido headless.** Causa: el panel lateral todavía estaba terminando su transición de 320 ms al medirlo después de cambiar el viewport, y el script interpolaba funciones flecha sin paréntesis. Solución: esperar 700 ms tras el cambio de tamaño y envolver las funciones inyectadas entre paréntesis o asignarlas a una constante antes de usarlas.
 - **Reescritura completa de `MEMORY/design.md` en la Fase 3b.** Causa: interpreté “registra solo los nombres de los tokens” como un reemplazo del archivo y lo sobrescribí entero, borrando la frase de autoridad, Identidad, Principios, la paleta con valores hex, Movimiento y 3D, Componentes y pantallas, Accesibilidad y Reglas. Solución: restaurar el archivo desde `main` con `git checkout main -- MEMORY/design.md`, conservar todo el contenido aprobado, cambiar solo la frase de Estado y agregar al final “Tokens de diseño (nombres)” con los alias marcados como temporales hasta Fase 5; se añadió la regla de no reescritura a `AGENTS.md` y se revisó el diff de `MEMORY` y `AGENTS.md` antes de cerrar.
 - **Cabecera recortada a 320 px de ancho.** Causa: el ancho de la marca, los dos botones y el botón del menú superaba el viewport, y `overflow-x: hidden` lo ocultaba en vez de evitarlo. Solución: media query `max-width: 400px` con menos espaciado y botones compactos; el botón del menú quedó en `x = 308 px` dentro de los 320 px.
 - **El enlace “Saltar al contenido” parecía no verse al enfocarse en la verificación headless.** Causa: Chrome sin foco de ventana actualiza `document.activeElement` pero no aplica `:focus`, así que la regla CSS no se activaba en el script. Solución: activar `Emulation.setFocusEmulationEnabled`; con foco real el enlace pasa a `top: 8px` y no hay cambio de código necesario.
