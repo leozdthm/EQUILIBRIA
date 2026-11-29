@@ -1,33 +1,79 @@
-import Icon from './Icon';
+import { Link } from 'react-router-dom';
 import logo from '../assets/logo.jpeg';
+import autodevLogo from '../assets/brand/autodev/autodev-logo-mono.svg';
 
 function SiteFooter({
+  navItems = [],
+  accessItems = [],
   emergencyLine = 'por confirmar con el cliente',
-  links = [],
+  onNavigate,
   className = '',
 }) {
+  const handleLinkClick = (event, href) => {
+    if (!onNavigate) return;
+    event.preventDefault();
+    onNavigate(href);
+  };
+
   return (
     <footer className={`ui-footer ${className}`.trim()}>
       <div className="ui-footer__inner">
         <div className="ui-footer__brand">
-          <img src={logo} alt="Logo de EquilibrIA" />
+          <span className="ui-footer__logo-chip">
+            <img src={logo} alt="Logo de EquilibrIA" />
+          </span>
           <p>Atención psicológica ética, accesible y continua desde cualquier lugar.</p>
         </div>
 
-        <div className="ui-footer__crisis" role="note">
-          <strong><Icon name="heartPulse" size={18} /> Si estás en crisis</strong>
-          <span>Línea de emergencia: {emergencyLine}</span>
-        </div>
-
-        {links.length > 0 && (
-          <nav className="ui-footer__links" aria-label="Enlaces del pie de página">
-            {links.map((link) => (
-              <a href={link.href} key={link.href}>{link.label}</a>
-            ))}
+        {navItems.length > 0 && (
+          <nav aria-label="Navegación del pie de página">
+            <h2 className="ui-footer__heading">Navegación</h2>
+            <ul className="ui-footer__list">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} onClick={(event) => handleLinkClick(event, item.href)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
         )}
+
+        {accessItems.length > 0 && (
+          <nav aria-label="Accesos del pie de página">
+            <h2 className="ui-footer__heading">Accesos</h2>
+            <ul className="ui-footer__list">
+              {accessItems.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div className="ui-footer__contact">
+          <h2 className="ui-footer__heading">Contacto y legales</h2>
+          <ul className="ui-footer__list">
+            <li>Correo de contacto <span className="ui-footer__placeholder">Próximamente</span></li>
+            <li>Política de privacidad <span className="ui-footer__placeholder">Próximamente</span></li>
+            <li>Términos y condiciones <span className="ui-footer__placeholder">Próximamente</span></li>
+            <li>
+              Línea de emergencia{' '}
+              <span className="ui-footer__placeholder">{emergencyLine}</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <p className="ui-footer__legal">EquilibrIA · Salud mental con ciencia y humanidad.</p>
+
+      <div className="ui-footer__bottom">
+        <p className="ui-footer__legal">© 2026 EquilibrIA</p>
+        <p className="ui-footer__credit">
+          <span>Desarrollado por</span>
+          <img src={autodevLogo} alt="AutoDev" />
+        </p>
+      </div>
     </footer>
   );
 }

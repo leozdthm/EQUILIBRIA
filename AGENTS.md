@@ -14,7 +14,8 @@ EquilibrIA es una plataforma híbrida (digital y presencial) de atención psicol
 - JavaScript con React 19, Vite 7 y react-router-dom 7. Lint con ESLint 9. No hay TypeScript.
 - Base de datos: Supabase (ya existe, todavía no está conectada al sitio).
 - `src/`: código del sitio, organizado en `src/app/` (`App.jsx` y `App.css`), `src/features/` (una carpeta por función: `auth`, `landing`, `patient`, `psychologist`) y `src/shared/assets/`. `main.jsx` e `index.css` permanecen en la raíz de `src/` como punto de entrada y estilos globales.
-- `src/shared/assets/logo.jpeg`: logo de EquilibrIA.
+- `src/shared/assets/logo.jpeg`: logo de EquilibrIA; úsalo solo sobre superficies blancas o muy claras y no lo modifiques.
+- `src/shared/assets/brand/`: logotipos de AutoDev. Para el crédito del pie usa `autodev/autodev-logo-mono.svg` sobre fondo oscuro, sin enlace y con `alt="AutoDev"`; no uses `autodev-app-icon.png` ni recrees los archivos.
 - `MEMORY/`: memoria compartida del proyecto.
 - Roles de usuario actuales: paciente y psicólogo. Se prevé un administrador (por confirmar).
 - Videollamadas y asistente de IA: solicitados por el cliente del proyecto, sin tecnología elegida ni implementación todavía.

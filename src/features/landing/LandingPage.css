@@ -1,8 +1,20 @@
 .landing {
   min-height: 100vh;
-  padding-bottom: 84px;
+  padding-top: var(--header-height);
+  padding-bottom: 112px;
   overflow-x: hidden;
   background: var(--color-surface-soft);
+}
+
+/* Los anclas no quedan tapados por la cabecera fija. */
+.landing-hero,
+.landing-section {
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+
+.landing-hero:focus-visible,
+.landing-section:focus-visible {
+  outline-offset: -6px;
 }
 
 /* Aviso fijo de crisis: siempre visible, sin usar datos de contacto inventados. */
@@ -28,11 +40,40 @@
 .crisis-banner strong,
 .crisis-banner b { color: var(--color-surface); font-weight: var(--weight-bold); }
 
+/* Volver arriba se aparta del aviso de crisis en móvil. */
+.back-to-top {
+  position: fixed;
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + 88px);
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-navy);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.back-to-top:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-navy);
+}
+
 @media (min-width: 768px) {
   .crisis-banner {
-    left: auto;
-    right: var(--space-6);
+    left: var(--space-6);
+    right: auto;
     max-width: 440px;
+  }
+
+  .back-to-top {
+    right: var(--space-6);
+    bottom: var(--space-6);
   }
 }
 

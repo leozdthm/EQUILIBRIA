@@ -55,6 +55,7 @@
   --space-12: 96px;
   --container-max: 1120px;
   --section-gap: clamp(48px, 8vw, 96px);
+  --header-height: 68px;
 
   /* Formas y elevación */
   --radius-sm: 8px;
@@ -168,6 +169,29 @@ svg {
 :focus-visible {
   outline: 3px solid var(--color-steel);
   outline-offset: 3px;
+}
+
+.ui-footer :focus-visible,
+.crisis-banner :focus-visible {
+  outline-color: var(--color-neon-cyan);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-navy);
+  color: var(--color-surface);
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  color: var(--color-surface);
+  text-decoration: none;
 }
 
 .sr-only {

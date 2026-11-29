@@ -12,16 +12,15 @@ import './LandingPage.css';
 const HeroVisual = lazy(() => import('../../shared/components/HeroVisual'));
 
 const NAV_ITEMS = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Cómo funciona', href: '#como-funciona' },
-  { label: 'Instituciones', href: '#instituciones' },
-  { label: 'Confidencialidad', href: '#confidencialidad' },
+  { id: 'servicios', label: 'Servicios', href: '#servicios' },
+  { id: 'como-funciona', label: 'Cómo funciona', href: '#como-funciona' },
+  { id: 'instituciones', label: 'Empresas y EPS', href: '#instituciones' },
+  { id: 'confidencialidad', label: 'Seguridad', href: '#confidencialidad' },
 ];
 
-const FOOTER_LINKS = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Cómo funciona', href: '#como-funciona' },
-  { label: 'Instituciones', href: '#instituciones' },
+const FOOTER_ACCESS = [
+  { label: 'Ingresar', to: '/login' },
+  { label: 'Crear cuenta', to: '/register' },
 ];
 
 const SERVICES = [
@@ -107,6 +106,10 @@ function LandingPage() {
   const visualRef = useRef(null);
   const [reducedMotion] = useState(prefersReducedMotion);
   const [showVisual, setShowVisual] = useState(() => !canDeferVisual());
+  const [activeSection, setActiveSection] = useState('');
+  const [showBackToTop, setShowBackToTop] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > 400,
+  );
 
   useEffect(() => {
     if (reducedMotion || showVisual) return undefined;
@@ -127,14 +130,66 @@ function LandingPage() {
     return () => observer.disconnect();
   }, [reducedMotion, showVisual]);
 
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
+    if (sections.length === 0 || !('IntersectionObserver' in window)) return undefined;
+
+    const visible = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        const candidate = sections
+          .filter((section) => visible.get(section.id) > 0)
+          .sort((first, second) => visible.get(second.id) - visible.get(first.id))[0];
+
+        if (candidate) setActiveSection(candidate.id);
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.25, 0.5, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => setShowBackToTop(window.scrollY > 400);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleNavigate = (href) => {
+    const id = href?.replace('#', '');
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+
+    if (window.history?.pushState) window.history.pushState(null, '', href);
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    target.focus({ preventScroll: true });
+  };
+
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    document.getElementById('inicio')?.focus({ preventScroll: true });
+  };
+
   return (
-    <div className="landing" id="inicio">
+    <div className="landing">
       <SiteHeader
         navItems={NAV_ITEMS}
-        action={(
-          <Button as={Link} to="/login" variant="secondary" size="sm">
-            Iniciar sesión
-          </Button>
+        activeId={activeSection}
+        onNavigate={handleNavigate}
+        actions={(
+          <>
+            <Button as={Link} to="/login" variant="secondary" size="sm">
+              Ingresar
+            </Button>
+            <Button as={Link} to="/register" size="sm">
+              Crear cuenta
+            </Button>
+          </>
         )}
       />
 
@@ -146,8 +201,8 @@ function LandingPage() {
         </span>
       </aside>
 
-      <main>
-        <section className="landing-hero" aria-labelledby="hero-title">
+      <main id="contenido" tabIndex={-1}>
+        <section className="landing-hero" id="inicio" aria-labelledby="hero-title" tabIndex={-1}>
           <div className="landing-hero__content">
             <span className="landing-eyebrow">Salud mental con ciencia y humanidad</span>
             <h1 id="hero-title">
@@ -159,7 +214,12 @@ function LandingPage() {
             </p>
             <div className="landing-hero__actions">
               <Button as={Link} to="/register" size="lg">Comenzar el recorrido</Button>
-              <Button as="a" href="#servicios" variant="ghost" size="lg">Ver servicios</Button>
+              <Button as="a" href="#servicios" variant="ghost" size="lg" onClick={(event) => {
+                event.preventDefault();
+                handleNavigate('#servicios');
+              }}>
+                Ver servicios
+              </Button>
             </div>
             <p className="landing-hero__note">
               El sitio está en construcción: las funciones de agenda y videollamada se presentan como propuesta.
@@ -177,7 +237,7 @@ function LandingPage() {
           </div>
         </section>
 
-        <section className="landing-section" id="servicios" aria-labelledby="servicios-title">
+        <section className="landing-section" id="servicios" aria-labelledby="servicios-title" tabIndex={-1}>
           <SectionHeading
             id="servicios-title"
             eyebrow="Propuesta de valor"
@@ -196,7 +256,7 @@ function LandingPage() {
           </div>
         </section>
 
-        <section className="landing-section landing-section--mist" id="como-funciona" aria-labelledby="pasos-title">
+        <section className="landing-section landing-section--mist" id="como-funciona" aria-labelledby="pasos-title" tabIndex={-1}>
           <SectionHeading
             id="pasos-title"
             eyebrow="Cómo funciona"
@@ -217,7 +277,7 @@ function LandingPage() {
           </ol>
         </section>
 
-        <section className="landing-section" id="instituciones" aria-labelledby="instituciones-title">
+        <section className="landing-section" id="instituciones" aria-labelledby="instituciones-title" tabIndex={-1}>
           <SectionHeading
             id="instituciones-title"
             eyebrow="Alianzas"
@@ -243,7 +303,7 @@ function LandingPage() {
           </figure>
         </section>
 
-        <section className="landing-section landing-section--privacy" id="confidencialidad" aria-labelledby="privacidad-title">
+        <section className="landing-section landing-section--privacy" id="confidencialidad" aria-labelledby="privacidad-title" tabIndex={-1}>
           <Card tone="navy" className="landing-privacy">
             <span className="landing-privacy__icon"><Icon name="shield" size={30} /></span>
             <SectionHeading
@@ -261,9 +321,18 @@ function LandingPage() {
         </section>
       </main>
 
+      {showBackToTop && (
+        <button type="button" className="back-to-top" onClick={handleBackToTop}>
+          <Icon name="arrowUp" size={18} />
+          Volver arriba
+        </button>
+      )}
+
       <SiteFooter
+        navItems={NAV_ITEMS}
+        accessItems={FOOTER_ACCESS}
         emergencyLine="por confirmar con el cliente"
-        links={FOOTER_LINKS}
+        onNavigate={handleNavigate}
       />
     </div>
   );
