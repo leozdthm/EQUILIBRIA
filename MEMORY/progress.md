@@ -8,16 +8,20 @@
 - Reorganización aplicada en la rama `refactor/estructura-carpetas`: `src/app/`, `src/features/{auth,landing,patient,psychologist}` y `src/shared/assets/`; `main.jsx` e `index.css` siguen en la raíz de `src/`.
 - Creadas `supabase/`, `tests/` y `docs/` con `.gitkeep`.
 - Actualizados `AGENTS.md`, `MEMORY/decisions.md` y la ruta del logo en `MEMORY/design.md`.
+- Corregido el error de lint en la rama `fix/lint-useauth`: `useAuth` y `AuthContext` viven ahora en `src/features/auth/useAuth.js`.
 - Fase 2 del rediseño visual en `feature/rediseno-visual`: tokens CSS, fuentes autoalojadas, `lucide-react` y componentes compartidos en `src/shared/components/`. Continúan las fases 3, 4 y 5.
 - Fase 3 del rediseño visual: inicio rehecho con las secciones de `MEMORY/context.md`, aviso fijo de crisis, hueco pendiente para imágenes y contenido inventado eliminado. Aprobada por el usuario.
 - Fase 3b del rediseño visual: cabecera fija con accesos siempre visibles, menú móvil accesible, resaltado de sección activa, “Saltar al contenido”, “Volver arriba” y pie con columnas, placeholders y crédito a AutoDev.
-- `MEMORY/design.md` pasa a ser un inventario de nombres de tokens; los valores y el motivo de los cambios viven en `MEMORY/decisions.md`.
+- `MEMORY/design.md` se corrigió el 2026-11-28: se restauró desde `main` y se amplió con la sección final “Tokens de diseño (nombres)”; los valores y el motivo de los cambios siguen en `MEMORY/decisions.md`.
 - `AGENTS.md` documenta el uso de `src/shared/assets/brand/`.
 
 ## En curso
+- Revisar y ajustar los ficheros de contexto.
+- Registrar las funcionalidades nuevas (videollamadas y asistente de IA) y aclarar los puntos por confirmar.
 - Revisión del usuario de la Fase 3b antes de continuar con las fases 4 y 5.
 
 ## Pendiente (en orden)
+- Completadas en fases anteriores: “Preparar los prompts para el agente del rediseño del sitio (incluye las pantallas nuevas)”, “Completar `MEMORY/design.md` (paleta, tipografía, componentes)” y “Rediseñar el sitio (el diseño actual es genérico y simple)”.
 1. Fases 4 y 5 del rediseño: login, registro y paneles, tras la revisión de la Fase 3b.
 2. Backend: login, registro y roles conectados a Supabase.
 3. Definir el diseño técnico de las videollamadas.
@@ -31,7 +35,7 @@
 
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
-- `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b (19:44) fuera de este trabajo: la versión en disco quedó negra sobre un rectángulo blanco, mientras la aprobada para el pie es blanca sobre navy. El cambio no se incluyó en el commit de la fase; confirmar si se conserva o se vuelve a la versión de `HEAD`.
+- `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
 
 ## Verificación de la Fase 3b del rediseño (2026-11-28)
 - `npm run lint`: correcto, sin errores ni advertencias.
@@ -62,11 +66,17 @@
 - `npm run lint`: 1 error preexistente sin cambios (`react-refresh/only-export-components` en `AuthContext.jsx:60`); no aparecieron errores nuevos.
 - `npm run dev` recorrido en Chrome headless: inicio y login cargan con el logo; login como `paciente@equilibria.com` abre `/dashboard-paciente` y login como `luisa@equilibria.com` abre `/dashboard-psicologa`; `/register` muestra el formulario y lo envía, pero no redirige por la lógica previa del prototipo (`register` llama a `login` con `users` aún no actualizado); `/dashboard-paciente` sin sesión redirige a `/login`. Sin errores en consola.
 
+## Verificación del fix de lint (2026-11-27)
+- `npm run lint`: correcto, sin errores ni advertencias.
+- `npm run build`: correcto (52 módulos transformados).
+- `npm run dev` recorrido en Chrome headless: `/dashboard-paciente` sin sesión redirige a `/login`; login como `paciente@equilibria.com` abre el panel del paciente; login como `luisa@equilibria.com` abre el panel de la psicóloga. Logos cargados y sin errores en consola.
+
 ## Errores
+- **Reescritura completa de `MEMORY/design.md` en la Fase 3b.** Causa: interpreté “registra solo los nombres de los tokens” como un reemplazo del archivo y lo sobrescribí entero, borrando la frase de autoridad, Identidad, Principios, la paleta con valores hex, Movimiento y 3D, Componentes y pantallas, Accesibilidad y Reglas. Solución: restaurar el archivo desde `main` con `git checkout main -- MEMORY/design.md`, conservar todo el contenido aprobado, cambiar solo la frase de Estado y agregar al final “Tokens de diseño (nombres)” con los alias marcados como temporales hasta Fase 5; se añadió la regla de no reescritura a `AGENTS.md` y se revisó el diff de `MEMORY` y `AGENTS.md` antes de cerrar.
 - **Cabecera recortada a 320 px de ancho.** Causa: el ancho de la marca, los dos botones y el botón del menú superaba el viewport, y `overflow-x: hidden` lo ocultaba en vez de evitarlo. Solución: media query `max-width: 400px` con menos espaciado y botones compactos; el botón del menú quedó en `x = 308 px` dentro de los 320 px.
 - **El enlace “Saltar al contenido” parecía no verse al enfocarse en la verificación headless.** Causa: Chrome sin foco de ventana actualiza `document.activeElement` pero no aplica `:focus`, así que la regla CSS no se activaba en el script. Solución: activar `Emulation.setFocusEmulationEnabled`; con foco real el enlace pasa a `top: 8px` y no hay cambio de código necesario.
 - **Fallo transitorio del script headless de verificación del inicio.** Causa: una evaluación de `Runtime.evaluate` se ejecutó antes de que el documento estuviera listo y solo devolvía `Uncaught`, sin detalle. Solución: mostrar `exceptionDetails.exception.description`, esperar la navegación y repetir las mediciones; la verificación final quedó sin errores en consola.
 - **Errores de lint al crear los componentes compartidos.** Causa: los alias de JSX (`as: Component` en `Button`/`Card` y `as: Heading` en `SectionHeading`) no se contabilizan como uso para `no-unused-vars`, y `HeroVisual` llamaba a `setIsActive` de forma síncrona dentro de un efecto (`react-hooks/set-state-in-effect`). Solución: construir los elementos con `createElement` y derivar `active` del estado inicial y de `matchMedia`, dejando los `setState` solo en callbacks del `IntersectionObserver` y del cambio de preferencia de movimiento. `npm run lint` terminó sin errores.
 - **Build roto al mover los paneles.** Causa: `PatientDashboard.jsx` y `PsychologistDashboard.jsx` seguían importando `./features/auth/AuthContext` desde `src/features/*`. Solución: cambiar la ruta a `../auth/AuthContext`; `npm run build` volvió a pasar.
-- **Error de ESLint preexistente en `AuthContext.jsx:60`.** Causa: la regla `react-refresh/only-export-components` marca el export de `useAuth` junto al componente; se reproduce con el archivo original de `main`. Solución: pendiente, fuera de alcance de este refactor (requiere separar el hook o cambiar la configuración de ESLint).
+- **Error de ESLint preexistente en `AuthContext.jsx:60` — RESUELTO.** Causa: la regla `react-refresh/only-export-components` marcaba el export de `useAuth` junto al componente `AuthProvider`; se reproducía con el archivo original de `main`. Solución: mover `useAuth` y el objeto `AuthContext` a `src/features/auth/useAuth.js`, dejar `AuthContext.jsx` con un único export de componente y actualizar los cinco imports consumidores. `npm run lint` termina sin errores.
 - **Push desde la carpeta equivocada.** Causa: la terminal estaba abierta en la carpeta padre y no en la del sitio, así que se subió un commit casi vacío. Solución: repetir el proceso dentro de la carpeta correcta y hacer un push forzado una sola vez, porque el repo remoto solo tenía ese commit; luego eliminar el `.git` sobrante de la carpeta padre.

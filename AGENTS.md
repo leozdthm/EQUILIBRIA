@@ -9,6 +9,7 @@ EquilibrIA es una plataforma híbrida (digital y presencial) de atención psicol
 - Existe UNA sola carpeta MEMORY, en la raíz del proyecto (`MEMORY/`). Nunca crees otra.
 - Para cualquier fecha, ejecuta primero `date +%F` y úsala. Nunca adivines ni inventes fechas.
 - Si hay contradicción entre lo que te piden y MEMORY, avisa antes de actuar. En diseño manda `MEMORY/design.md`; en decisiones manda `MEMORY/decisions.md`.
+- Los archivos de `MEMORY/` solo se amplían o se editan en la parte que la tarea indica. Nunca reescribas un archivo completo ni borres secciones existentes. Antes de cerrar una fase, corre `git --no-pager diff --stat -- MEMORY AGENTS.md` y confirma que no hay borrados que no formen parte de la tarea.
 
 ## Stack y estructura
 - JavaScript con React 19, Vite 7 y react-router-dom 7. Lint con ESLint 9. No hay TypeScript.
