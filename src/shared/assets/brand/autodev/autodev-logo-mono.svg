@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<title>AutoDev — versión monocromática</title>
+<g fill="#FFFFFF"><path d="M700 100 L495 425 L585 425 L735 190 L810 190 L760 100 Z"/><path d="M810 100 L760 100 L930 425 L1020 425 L860 125 Z"/><path d="M672 359 L765 305 L835 359 Z" fill="#080D16"/><path d="M500 425 C590 345 720 275 930 250 L930 283 C745 308 625 370 585 425 Z"/><path d="M895 255 C914 250 929 247 948 245 L948 270 C930 273 914 276 895 280 Z"/><rect x="950" y="101" width="42" height="42"/><rect x="895" y="150" width="34" height="34"/><rect x="1008" y="150" width="34" height="34"/><rect x="955" y="195" width="38" height="38"/></g>
+<text x="700" y="610" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="150" font-weight="700" letter-spacing="-7" fill="#FFFFFF">AutoDev</text>
+<text x="700" y="690" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="31" letter-spacing="8" fill="#FFFFFF">DESARROLLO • AUTOMATIZACIÓN • INNOVACIÓN</text>
+</svg>

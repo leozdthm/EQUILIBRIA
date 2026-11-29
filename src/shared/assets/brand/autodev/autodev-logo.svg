@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<title>AutoDev — logo principal</title><desc>Logotipo vectorial de AutoDev en azul eléctrico, cian, plata y azul profundo.</desc>
+<rect width="1400" height="900" fill="#0A0F1A"/>
+<defs>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C8F5"/><stop offset="1" stop-color="#008BFF"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#006BFF"/><stop offset="1" stop-color="#003A9E"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8C8D9"/></linearGradient>
+</defs>
+<!-- Símbolo A: geometría angular propia -->
+<g transform="translate(0,5)">
+ <path d="M700 95 L495 420 L585 420 L735 185 L810 185 L760 95 Z" fill="url(#cyan)"/>
+ <path d="M810 95 L760 95 L930 420 L1020 420 L860 120 Z" fill="url(#blue)"/>
+ <!-- hueco interior y remate -->
+ <path d="M672 354 L765 300 L835 354 Z" fill="#071321"/>
+ <!-- banda de movimiento / conexión -->
+ <path d="M500 420 C590 340 720 270 930 245 L930 278 C745 303 625 365 585 420 Z" fill="url(#silver)"/>
+ <path d="M895 250 C914 245 929 242 948 240 L948 265 C930 268 914 271 895 275 Z" fill="url(#cyan)"/>
+ <!-- módulos digitales -->
+ <rect x="950" y="96" width="42" height="42" rx="1" fill="url(#cyan)"/>
+ <rect x="895" y="145" width="34" height="34" rx="1" fill="url(#cyan)"/>
+ <rect x="1008" y="145" width="34" height="34" rx="1" fill="url(#cyan)"/>
+ <rect x="955" y="190" width="38" height="38" rx="1" fill="url(#cyan)"/>
+</g>
+<!-- Wordmark -->
+<text x="700" y="610" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="150" font-weight="700" letter-spacing="-7"><tspan fill="url(#silver)">Auto</tspan><tspan fill="#008FFF">Dev</tspan></text>
+<text x="700" y="690" text-anchor="middle" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="31" font-weight="400" letter-spacing="8" fill="#D7E3F0">DESARROLLO  •  AUTOMATIZACIÓN  •  INNOVACIÓN</text>
+</svg>
