@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from './useAuth';
+import Badge from '../../shared/components/Badge';
+import Button from '../../shared/components/Button';
+import Card from '../../shared/components/Card';
+import Field from '../../shared/components/Field';
+import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
+import { useAuth } from './useAuth';
 
 function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('patient'); // Rol por defecto
+  const [role, setRole] = useState('patient');
   const [error, setError] = useState('');
   const { register } = useAuth();
 
@@ -20,54 +25,99 @@ function RegisterPage() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="card">
-        <div className="auth-card-logo">
-          <img src={logo} alt="Logo Equilibria" />
-        </div>
-        <h1>Crear una Cuenta</h1>
-        <p>Regístrate para empezar a usar Equilibria.</p>
+    <main className="auth-page">
+      <div className="auth-page__shell">
+        <aside className="auth-page__panel" aria-labelledby="register-panel-title">
+          <span className="auth-page__logo-chip">
+            <img src={logo} alt="Logo de EquilibrIA" />
+          </span>
+          <h2 id="register-panel-title">Empieza a tu propio ritmo</h2>
+          <p>
+            Crea tu cuenta para acercarte a una atención psicológica ética, accesible y continua.
+          </p>
+          <ul className="auth-page__highlights">
+            <li><Icon name="user" size={18} /> Elige y conserva al profesional de tu confianza.</li>
+            <li><Icon name="shield" size={18} /> Confidencialidad como compromiso del proyecto.</li>
+            <li><Icon name="video" size={18} /> Videollamadas <b className="auth-page__soon">Próximamente</b></li>
+            <li><Icon name="sparkles" size={18} /> Asistente de IA supervisado <b className="auth-page__soon">Próximamente</b></li>
+          </ul>
+        </aside>
 
-      <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', margin: '2rem 0' }}>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-          required
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Contraseña"
-          required
-        />
-        
-        <fieldset style={{ border: 'none', padding: 0, margin: 0, textAlign: 'left' }}>
-          <legend style={{ marginBottom: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Selecciona tu rol:</legend>
-          <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="role" value="patient" checked={role === 'patient'} onChange={(e) => setRole(e.target.value)} />
-              Soy Paciente
-            </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="role" value="psychologist" checked={role === 'psychologist'} onChange={(e) => setRole(e.target.value)} />
-              Soy Psicóloga
-            </label>
+        <Card as="section" tone="default" className="auth-page__form-card">
+          <div className="auth-page__form-heading">
+            <span className="auth-page__eyebrow">Crear cuenta</span>
+            <h1>Crear una Cuenta</h1>
+            <p>Regístrate para empezar a usar Equilibria.</p>
           </div>
-        </fieldset>
 
-        {error && <p style={{ color: 'var(--primary-pink)', margin: 0, fontWeight: 'bold' }}>{error}</p>}
-        <button type="submit">Registrarse</button>
-      </form>
+          <form className="auth-page__form" onSubmit={handleRegister}>
+            <Field label="Correo electrónico" required>
+              <input
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="nombre@correo.com"
+                autoComplete="email"
+                required
+              />
+            </Field>
+            <Field label="Contraseña" required>
+              <input
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Contraseña"
+                autoComplete="new-password"
+                required
+              />
+            </Field>
 
-      <p style={{ marginTop: '2rem', fontSize: '0.9rem' }}>
-        ¿Ya tienes una cuenta?{' '}
-        <Link to="/login" style={{ fontWeight: 'bold' }}>Inicia sesión</Link>
-      </p>
-    </div>
-    </div>
+            <fieldset className="auth-page__roles">
+              <legend>Selecciona tu rol:</legend>
+              <label className="auth-page__role">
+                <input
+                  type="radio"
+                  name="role"
+                  value="patient"
+                  checked={role === 'patient'}
+                  onChange={(event) => setRole(event.target.value)}
+                />
+                Soy Paciente
+              </label>
+              <label className="auth-page__role">
+                <input
+                  type="radio"
+                  name="role"
+                  value="psychologist"
+                  checked={role === 'psychologist'}
+                  onChange={(event) => setRole(event.target.value)}
+                />
+                Soy Psicóloga
+              </label>
+            </fieldset>
+
+            {error && (
+              <p className="auth-page__error" role="alert">
+                <Icon name="alert" size={18} /> {error}
+              </p>
+            )}
+            <Button type="submit" size="lg" fullWidth>Registrarse</Button>
+          </form>
+
+          <div className="auth-page__notice">
+            <Badge tone="example" icon="alert">Datos de ejemplo</Badge>
+            <p>Este prototipo usa usuarios ficticios. No ingreses datos reales de pacientes.</p>
+          </div>
+
+          <div className="auth-page__links">
+            <p>
+              ¿Ya tienes una cuenta?{' '}
+              <Link to="/login">Inicia sesión</Link>
+            </p>
+          </div>
+        </Card>
+      </div>
+    </main>
   );
 }
 

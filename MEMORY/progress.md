@@ -14,11 +14,12 @@
 - Fase 3b del rediseño visual: cabecera fija con accesos siempre visibles, menú móvil accesible, resaltado de sección activa, “Saltar al contenido”, “Volver arriba” y pie con columnas, placeholders y crédito a AutoDev.
 - `MEMORY/design.md` se corrigió el 2026-11-28: se restauró desde `main` y se amplió con la sección final “Tokens de diseño (nombres)”; los valores y el motivo de los cambios siguen en `MEMORY/decisions.md`.
 - `AGENTS.md` documenta el uso de `src/shared/assets/brand/`.
+- Fase 4 del rediseño visual: login y registro rediseñados con componentes compartidos, estilos bajo `.auth-page`, datos ficticios marcados y espacios “Próximamente” para video/IA.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
 - Registrar las funcionalidades nuevas (videollamadas y asistente de IA) y aclarar los puntos por confirmar.
-- Revisión del usuario de la Fase 3b antes de continuar con las fases 4 y 5.
+- Revisión del usuario de la Fase 4 antes de continuar con la Fase 5.
 
 ## Pendiente (en orden)
 - Completadas en fases anteriores: “Preparar los prompts para el agente del rediseño del sitio (incluye las pantallas nuevas)”, “Completar `MEMORY/design.md` (paleta, tipografía, componentes)” y “Rediseñar el sitio (el diseño actual es genérico y simple)”.
@@ -36,6 +37,14 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la Fase 4 del rediseño (2026-11-28)
+- `npm run lint`: correcto, sin errores ni advertencias.
+- `npm run build`: correcto (2204 módulos transformados, `✓ built in 4.50s`).
+- `npm run dev` + Chrome headless a 390 × 844 y 1440 × 900: sin desplazamiento horizontal; en escritorio el panel y la tarjeta se muestran en dos columnas (464 px y 568 px). Fondo del panel navy, tarjeta blanca, campos con radio de 14 px y botón principal acero. Etiquetas de `Field` asociadas a sus campos. Sin errores en consola.
+- Login: credenciales incorrectas mantienen `/login` y muestran “Email o contraseña incorrectos.” con `role="alert"`; `paciente@equilibria.com` / `123` sigue abriendo `/dashboard-paciente`.
+- Registro: rol paciente marcado por defecto, selección de psicóloga funcional, correo repetido muestra “El correo electrónico ya está en uso.” sin cambiar de ruta.
+- En ambas pantallas: aviso “Datos de ejemplo” y dos etiquetas “Próximamente” para videollamadas y asistente de IA, sin controles asociados.
 
 ## Verificación de la Fase 3b del rediseño (2026-11-28)
 - `npm run lint`: correcto, sin errores ni advertencias.
