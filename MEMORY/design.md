@@ -125,16 +125,4 @@ Inventario de nombres disponibles en `src/index.css`. Los valores y el motivo de
 - `--ease-soft`
 
 ### Alias de compatibilidad
-Temporales: se eliminan al terminar la Fase 5.
-
-- `--bg-light`
-- `--bg-gradient`
-- `--primary-purple`
-- `--primary-purple-light`
-- `--primary-pink`
-- `--accent-cyan`
-- `--text-main`
-- `--text-heading`
-- `--text-secondary`
-- `--card-bg`
-- `--surface`
+Eliminados al terminar la Fase 5: `--bg-light`, `--bg-gradient`, `--primary-purple`, `--primary-purple-light`, `--primary-pink`, `--accent-cyan`, `--text-main`, `--text-heading`, `--text-secondary`, `--card-bg` y `--surface`. El inventario anterior ya no incluye alias temporales.

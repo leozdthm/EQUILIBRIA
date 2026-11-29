@@ -16,11 +16,12 @@
 - `AGENTS.md` documenta el uso de `src/shared/assets/brand/`.
 - Fase 4 del rediseño visual: login y registro rediseñados con componentes compartidos, estilos bajo `.auth-page`, datos ficticios marcados y espacios “Próximamente” para video/IA. Aprobada por el usuario; colores de estado confirmados.
 - Fase 5 del rediseño visual: paneles de paciente y psicóloga rediseñados con `Card`, `Field`, `Button`, `Badge` e `Icon`, estilos bajo `.dashboard-page`, datos anonimados y marcados como ficticios, y accesos de video deshabilitados con “Próximamente”.
+- Limpieza final: alias de compatibilidad y CSS sin uso eliminados en un commit aparte; `App.css` queda solo con `#root` y `design.md` actualiza únicamente su sección de tokens.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
 - Registrar las funcionalidades nuevas (videollamadas y asistente de IA) y aclarar los puntos por confirmar.
-- Limpieza final de alias y CSS sin uso, con verificación de las cinco pantallas, antes del reporte final.
+- Pendientes globales: imágenes reales, línea de emergencia, logo oficial y credenciales de prueba visibles en login.
 
 ## Pendiente (en orden)
 - Completadas en fases anteriores: “Preparar los prompts para el agente del rediseño del sitio (incluye las pantallas nuevas)”, “Completar `MEMORY/design.md` (paleta, tipografía, componentes)” y “Rediseñar el sitio (el diseño actual es genérico y simple)”.
@@ -38,6 +39,12 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la limpieza final (2026-11-28)
+- `npm run lint`: correcto, sin errores ni advertencias.
+- `npm run build`: correcto (2204 módulos transformados). JS principal 290,08 kB (90,22 kB gzip); CSS 39,83 kB (9,74 kB gzip), frente a 51,51 kB (11,93 kB gzip) antes de la limpieza.
+- `npm run dev` + Chrome headless: recorrido de inicio, login, registro, panel del paciente y panel de la psicóloga sin desplazamiento horizontal, sin errores en consola y con las mismas interacciones de la Fase 5. `--primary-purple` ya no existe en `:root`; las etiquetas “Próximamente” y el aviso “Datos ficticios” siguen presentes.
+- Los íconos siguen viniendo solo de `lucide-react` a través de `Icon.jsx`; no se añadió ninguna dependencia ni fuente de iconos.
 
 ## Verificación de la Fase 5 del rediseño (2026-11-28)
 - `npm run lint`: correcto, sin errores ni advertencias.
