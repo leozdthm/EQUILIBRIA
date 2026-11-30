@@ -154,10 +154,10 @@ function PsychologistDashboard() {
             <div className="dashboard-page__hero-head">
               <div>
                 <span className="dashboard-page__eyebrow">Panel especialista</span>
-                <h1>Bienvenida, {user?.email?.split('@')[0]}</h1>
+                <h1>Bienvenida, Especialista de ejemplo</h1>
                 <p>Visión rápida de pacientes, solicitudes y sesiones del día.</p>
               </div>
-              <Button variant="secondary" disabled>Ver agenda completa</Button>
+              <Button variant="secondary" aria-disabled="true">Ver agenda completa</Button>
             </div>
 
             <div className="dashboard-page__example">

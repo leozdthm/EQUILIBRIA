@@ -74,6 +74,23 @@
   box-shadow: none;
 }
 
+/* Acciones todavía sin función: se anuncian como deshabilitadas sin perder legibilidad. */
+.ui-button[aria-disabled='true'] {
+  opacity: 1;
+  cursor: not-allowed;
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+
+.ui-button[aria-disabled='true']:hover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  transform: none;
+}
+
 /* Tarjeta */
 .ui-card {
   background: var(--color-surface);

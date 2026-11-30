@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-Última actualización: 2026-11-28
+Última actualización: 2026-11-29
 
 ## Hecho
 - Repositorio creado en GitHub y sitio base subido a `main`.
@@ -17,6 +17,7 @@
 - Fase 4 del rediseño visual: login y registro rediseñados con componentes compartidos, estilos bajo `.auth-page`, datos ficticios marcados y espacios “Próximamente” para video/IA. Aprobada por el usuario; colores de estado confirmados.
 - Fase 5 del rediseño visual: paneles de paciente y psicóloga rediseñados con `Card`, `Field`, `Button`, `Badge` e `Icon`, estilos bajo `.dashboard-page`, datos anonimados y marcados como ficticios, y accesos de video deshabilitados con “Próximamente”.
 - Limpieza final: alias de compatibilidad y CSS sin uso eliminados en un commit aparte; `App.css` queda solo con `#root` y `design.md` actualiza únicamente su sección de tokens.
+- Ajustes visuales posteriores a la revisión en `fix/ajustes-visuales` desde `main`: insignias de la barra lateral sin corte, CTA con `aria-disabled` y contraste AA, saludos con nombres de ejemplo y correo oculto a 390 px. Registrada la decisión Manrope frente a Montserrat.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
@@ -39,6 +40,12 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de los ajustes visuales (2026-11-29)
+- `npm run lint`: sin errores ni advertencias. `npm run build`: correcto (2204 módulos transformados); JS principal 290,08 kB (90,22 kB gzip) y CSS 40,31 kB (9,80 kB gzip).
+- Chrome headless a 1440 × 900: la barra lateral de la psicóloga pasó de 288 px de contenido a 259/259 px (sin desbordamiento horizontal); la insignia “Solicitudes 2” y “Próximamente” terminan a 222 px, dentro del borde de 260 px. Tamaños de letra intactos: 14 px en la etiqueta y 12 px en la insignia.
+- Chrome headless a 390 × 844: en ambos paneles, en todas las pestañas y en el modal de historial no hay elementos fuera del viewport, ni texto con `scrollWidth > clientWidth` bajo `overflow: hidden`/elipsis; `document.scrollWidth` = 390 en cada caso. Antes del ajuste, el correo de la psicóloga se elipsaba (142 px en 113 px).
+- Los dos CTA informan `aria-disabled="true"`, `opacity: 1` y contraste 6,06:1 (color `#52616b` sobre `#f7f9fb`), por encima del mínimo AA de 4,5:1. Los encabezados muestran “Bienvenida, Especialista de ejemplo” y “Bienvenido, Paciente de ejemplo”.
 
 ## Verificación de la limpieza final (2026-11-28)
 - `npm run lint`: correcto, sin errores ni advertencias.
@@ -97,6 +104,7 @@
 - `npm run dev` recorrido en Chrome headless: `/dashboard-paciente` sin sesión redirige a `/login`; login como `paciente@equilibria.com` abre el panel del paciente; login como `luisa@equilibria.com` abre el panel de la psicóloga. Logos cargados y sin errores en consola.
 
 ## Errores
+- **Insignias de la barra lateral cortadas y correo elipsado en móvil.** Causa: los elementos de `.dashboard-page__nav-item` tenían `min-width: auto` dentro de una rejilla y alcanzaban 266 px en una barra de 260 px, y en 390 px el correo completo competía por espacio con el menú y el título. Solución: `min-width: 0` con `flex-wrap: wrap` en los elementos del menú, `white-space: nowrap` en la insignia y ocultar `.dashboard-page__user-email` hasta 480 px; se volvió a medir a 1440 × 900 y 390 × 844 sin recortes.
 - **Estilos de los paneles sobrescritos por `components.css` en escritorio.** Causa: `main.jsx` importa `index.css` antes que `components.css`, y reglas como `.ui-button` y `.ui-card` tenían la misma especificidad que las nuevas clases de panel, por lo que el botón de menú seguía visible y las tarjetas conservaban su sombra. Solución: prefijar las reglas afectadas con `.dashboard-page` para subir la especificidad y fijar `width: 260px` al panel lateral en escritorio; se verificó de nuevo a 390 × 844 y 1440 × 900.
 - **Mediciones prematuras en el recorrido headless.** Causa: el panel lateral todavía estaba terminando su transición de 320 ms al medirlo después de cambiar el viewport, y el script interpolaba funciones flecha sin paréntesis. Solución: esperar 700 ms tras el cambio de tamaño y envolver las funciones inyectadas entre paréntesis o asignarlas a una constante antes de usarlas.
 - **Reescritura completa de `MEMORY/design.md` en la Fase 3b.** Causa: interpreté “registra solo los nombres de los tokens” como un reemplazo del archivo y lo sobrescribí entero, borrando la frase de autoridad, Identidad, Principios, la paleta con valores hex, Movimiento y 3D, Componentes y pantallas, Accesibilidad y Reglas. Solución: restaurar el archivo desde `main` con `git checkout main -- MEMORY/design.md`, conservar todo el contenido aprobado, cambiar solo la frase de Estado y agregar al final “Tokens de diseño (nombres)” con los alias marcados como temporales hasta Fase 5; se añadió la regla de no reescritura a `AGENTS.md` y se revisó el diff de `MEMORY` y `AGENTS.md` antes de cerrar.

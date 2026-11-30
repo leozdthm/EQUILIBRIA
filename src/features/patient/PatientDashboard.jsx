@@ -144,10 +144,10 @@ function PatientDashboard() {
             <div className="dashboard-page__hero-head">
               <div>
                 <span className="dashboard-page__eyebrow">Panel paciente</span>
-                <h1>Bienvenido de nuevo, {user?.email?.split('@')[0]}</h1>
+                <h1>Bienvenido, Paciente de ejemplo</h1>
                 <p>Tu espacio para gestionar citas, sentirte acompañado y ver tu progreso en salud mental.</p>
               </div>
-              <Button variant="secondary" disabled>
+              <Button variant="secondary" aria-disabled="true">
                 Ir a mi próxima sesión
               </Button>
             </div>
