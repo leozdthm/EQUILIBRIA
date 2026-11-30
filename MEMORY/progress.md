@@ -18,6 +18,8 @@
 - Fase 5 del rediseño visual: paneles de paciente y psicóloga rediseñados con `Card`, `Field`, `Button`, `Badge` e `Icon`, estilos bajo `.dashboard-page`, datos anonimados y marcados como ficticios, y accesos de video deshabilitados con “Próximamente”.
 - Limpieza final: alias de compatibilidad y CSS sin uso eliminados en un commit aparte; `App.css` queda solo con `#root` y `design.md` actualiza únicamente su sección de tokens.
 - Ajustes visuales posteriores a la revisión en `fix/ajustes-visuales` desde `main`: insignias de la barra lateral sin corte, CTA con `aria-disabled` y contraste AA, saludos con nombres de ejemplo y correo oculto a 390 px. Registrada la decisión Manrope frente a Montserrat.
+- Higiene del repositorio en `chore/higiene-repo`: `.gitignore` ampliado para excluir `.env`, `.env.*` (con `.env.example` permitido), archivos locales, `Thumbs.db`, registros rotados y rutas locales de la CLI de Supabase; `.env.example` creado sin valores.
+- `README.md` propio en español en lugar del de la plantilla de Vite: estado de prototipo con datos ficticios, comandos, estructura real, enlaces a `AGENTS.md` y `MEMORY/`, nota de seguridad y crédito a AutoDev.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
@@ -30,16 +32,19 @@
 2. Backend: login, registro y roles conectados a Supabase.
 3. Definir el diseño técnico de las videollamadas.
 4. Definir el diseño técnico del asistente de IA y cómo lo monitorea el profesional.
-5. Reemplazar el `README.md` de la plantilla de Vite por uno propio.
-6. Agregar `.env` al `.gitignore`.
-7. Limpiar `src/assets/react.svg` (sobrante de la plantilla de Vite; no se borró en este refactor).
-8. Crear el harness de pruebas: pruebas unitarias, pruebas de punta a punta de los flujos principales, pruebas que verifiquen que un paciente no puede leer datos de otro, y revisión automática (lint, build y pruebas) en cada push.
-9. Definir el despliegue.
+5. Limpiar `src/assets/react.svg` (sobrante de la plantilla de Vite; no se borró en este refactor).
+6. Crear el harness de pruebas: pruebas unitarias, pruebas de punta a punta de los flujos principales, pruebas que verifiquen que un paciente no puede leer datos de otro, y revisión automática (lint, build y pruebas) en cada push.
+7. Definir el despliegue.
 - Conocido: el registro no redirige tras enviar el formulario (comportamiento del prototipo). No se corrige; se reemplaza al conectar Supabase Auth.
 
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la higiene del repositorio (2026-11-29)
+- `git ls-files` sin coincidencias con `.env`, `.env.*`, `*.local`, `Thumbs.db`, `.DS_Store`, `*.log.*` ni rutas locales de Supabase: no hay archivos rastreados que deban retirarse.
+- Se creó un `.env` vacío temporal: no apareció en `git status --short` y `git check-ignore -v .env` devolvió `.gitignore:17:.env`. Se borró después; `.env.example` sigue sin ignorarse y aparece como archivo nuevo.
+- `npm run lint`: sin errores ni advertencias. `npm run build`: correcto (2204 módulos transformados); JS principal 290,08 kB (90,22 kB gzip) y CSS 40,31 kB (9,80 kB gzip). Sin cambios de código, diseño ni dependencias.
 
 ## Verificación de los ajustes visuales (2026-11-29)
 - `npm run lint`: sin errores ni advertencias. `npm run build`: correcto (2204 módulos transformados); JS principal 290,08 kB (90,22 kB gzip) y CSS 40,31 kB (9,80 kB gzip).

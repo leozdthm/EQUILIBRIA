@@ -47,7 +47,7 @@ EquilibrIA es una plataforma híbrida (digital y presencial) de atención psicol
 - Es un proyecto de salud mental: los datos de pacientes son sensibles. Nunca uses datos reales en código, pruebas, capturas ni ejemplos; usa siempre datos ficticios.
 - Los usuarios y contraseñas de prueba de `AuthContext.jsx` son un placeholder del prototipo. No deben llegar a producción ni usarse con datos reales.
 - Las claves de Supabase viven solo en variables de entorno (`.env`), nunca en el código. La clave de servicio (service role) jamás se usa del lado del navegador.
-- El `.gitignore` todavía no excluye `.env`: agregarlo es una tarea pendiente y debe hacerse antes de crear cualquier archivo de variables.
+- El `.gitignore` excluye `.env` y `.env.*`, con excepción de `.env.example`, además de los archivos locales de la CLI de Supabase; nunca subas valores reales.
 - Colombia tiene normativa de protección de datos personales (por ejemplo la Ley 1581 de 2012) que aplica a datos de salud. Ante cualquier flujo que guarde información de pacientes, avisa para validarlo con asesoría legal.
 - Cliente del proyecto es quien encarga la plataforma; paciente es quien recibe la atención. No los confundas.
 - El asistente de IA siempre actúa bajo supervisión del profesional: las preguntas previas a la consulta las crea y monitorea el profesional, y este puede revisar lo que la IA envía y recibe. La IA no diagnostica, no da tratamiento ni reemplaza al psicólogo.
