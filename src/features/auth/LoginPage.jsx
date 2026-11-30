@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
@@ -7,6 +7,8 @@ import Field from '../../shared/components/Field';
 import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from './useAuth';
+
+const AmbientDepth = lazy(() => import('../../shared/visuals/AmbientDepth'));
 
 function LoginPage() {
   const [email, setEmail] = useState('');
@@ -26,7 +28,12 @@ function LoginPage() {
   return (
     <main className="auth-page">
       <div className="auth-page__shell">
-        <aside className="auth-page__panel" aria-labelledby="login-panel-title">
+        <aside className="auth-page__panel auth-page__panel--depth" aria-labelledby="login-panel-title">
+          <div className="ambient-depth-slot" aria-hidden="true">
+            <Suspense fallback={<div className="ambient-depth ambient-depth--login ambient-depth--fallback" aria-hidden="true" />}>
+              <AmbientDepth variant="login" />
+            </Suspense>
+          </div>
           <span className="auth-page__logo-chip">
             <img src={logo} alt="Logo de EquilibrIA" />
           </span>

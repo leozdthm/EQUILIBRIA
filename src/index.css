@@ -231,6 +231,38 @@ svg {
   color: var(--color-mist);
 }
 
+.auth-page__panel--depth {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.auth-page__panel--depth > :not(.ambient-depth-slot) {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-depth-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-depth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ambient-depth--fallback {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(242, 201, 221, 0.16), transparent 48%),
+    radial-gradient(circle at 28% 76%, rgba(61, 220, 255, 0.08), transparent 46%);
+}
+
 .auth-page__logo-chip {
   display: inline-grid;
   place-items: center;

@@ -20,6 +20,7 @@
 - Ajustes visuales posteriores a la revisión en `fix/ajustes-visuales` desde `main`: insignias de la barra lateral sin corte, CTA con `aria-disabled` y contraste AA, saludos con nombres de ejemplo y correo oculto a 390 px. Registrada la decisión Manrope frente a Montserrat.
 - Higiene del repositorio en `chore/higiene-repo`: `.gitignore` ampliado para excluir `.env`, `.env.*` (con `.env.example` permitido), archivos locales, `Thumbs.db`, registros rotados y rutas locales de la CLI de Supabase; `.env.example` creado sin valores.
 - `README.md` propio en español en lugar del de la plantilla de Vite: estado de prototipo con datos ficticios, comandos, estructura real, enlaces a `AGENTS.md` y `MEMORY/`, nota de seguridad y crédito a AutoDev.
+- Fase 2 del rediseño 3D en `feature/rediseno-3d`: componente reutilizable `AmbientDepth` en `src/shared/visuals/` con capas SVG y CSS 3D, cargado de forma diferida en el login; deriva autónoma en móvil, seguimiento solo de ratón y pausa con `IntersectionObserver`, Page Visibility, `prefers-reduced-motion` y `Save-Data`. `MEMORY/design.md` ampliado con una sola línea. Fase 3 (paneles) pendiente.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
@@ -40,6 +41,13 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la Fase 2 del rediseño 3D (2026-11-29)
+- Antes: `npm run build` con 2204 módulos; JS principal 290,08 kB (90,22 kB gzip), CSS principal 40,31 kB (9,80 kB gzip) y chunk de `HeroVisual` 2,48 kB (0,93 kB gzip).
+- Después: `npm run lint` sin errores ni advertencias; `npm run build` correcto con 2206 módulos. JS principal 290,59 kB (90,41 kB gzip), CSS principal 40,80 kB (9,92 kB gzip); chunks nuevos de `AmbientDepth`: JS 3,66 kB (1,32 kB gzip) y CSS 2,58 kB (0,87 kB gzip). `HeroVisual` queda igual. Incremento total al abrir el login: ~2,50 kB gzip.
+- Chrome headless con emulación 390 × 844: `scrollWidth` = 390, sin elementos fuera del viewport. Panel, slot y visual miden 350 × 529,63 px desde el mismo origen: el fallback y el visual cargado ocupan el mismo espacio. Encabezados del panel y del formulario intactos, sin marcador de espera residual.
+- Movimiento: con `prefers-reduced-motion: reduce`, `is-active` = false y `animation-play-state: paused`. Al sacar el visual de pantalla con un viewport de 390 × 300, también queda inactivo y pausado. Page Visibility está cubierto por `visibilitychange`; no se pudo forzar en headless.
+- Sin dependencias nuevas; el inicio, las rutas, los textos y la autenticación no se tocaron.
 
 ## Verificación de la higiene del repositorio (2026-11-29)
 - `git ls-files` sin coincidencias con `.env`, `.env.*`, `*.local`, `Thumbs.db`, `.DS_Store`, `*.log.*` ni rutas locales de Supabase: no hay archivos rastreados que deban retirarse.

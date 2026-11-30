@@ -1,0 +1,142 @@
+/* Visual ambiental reutilizable: capas SVG + transformaciones CSS 3D. */
+.ambient-depth {
+  --depth-tilt-x: 0deg;
+  --depth-tilt-y: 0deg;
+  --depth-line: var(--color-sky);
+  --depth-node: var(--color-neon-cyan);
+  --depth-node-soft: var(--color-mist);
+  --depth-spark: var(--color-neon-pink);
+  perspective: 900px;
+}
+
+.ambient-depth--patient,
+.ambient-depth--psychologist {
+  --depth-line: var(--color-sky);
+  --depth-node: var(--color-steel);
+  --depth-node-soft: var(--color-sky);
+  --depth-spark: var(--color-orchid);
+}
+
+.ambient-depth__glow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-rose) 0%, rgba(203, 217, 229, 0.42) 46%, transparent 72%);
+  opacity: 0.55;
+}
+
+.ambient-depth__tilt {
+  position: absolute;
+  inset: 8%;
+  transform: rotateX(var(--depth-tilt-x)) rotateY(var(--depth-tilt-y));
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.ambient-depth:not(.is-active) .ambient-depth__tilt {
+  transition: none;
+}
+
+.ambient-depth__scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: ambientDrift 18s var(--ease-soft) infinite alternate;
+  animation-play-state: paused;
+}
+
+.ambient-depth.is-active .ambient-depth__scene {
+  animation-play-state: running;
+}
+
+.ambient-depth__web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--depth-line);
+}
+
+.ambient-depth__links line {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.35;
+  vector-effect: non-scaling-stroke;
+}
+
+.ambient-depth__nodes circle {
+  fill: var(--depth-node-soft);
+  opacity: 0.6;
+}
+
+.ambient-depth__nodes circle:nth-child(3n) {
+  fill: var(--depth-node);
+  opacity: 0.85;
+}
+
+.ambient-depth__ring {
+  position: absolute;
+  border: 1px solid var(--depth-line);
+  border-radius: 50%;
+  opacity: 0.4;
+  transform: rotateX(64deg) translateZ(-10px);
+}
+
+.ambient-depth__ring--outer { inset: 4%; }
+
+.ambient-depth__ring--inner {
+  inset: 22%;
+  border-color: var(--depth-node-soft);
+  transform: rotateX(64deg) translateZ(18px);
+}
+
+.ambient-depth__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-rose) 0%, transparent 70%);
+  transform: translate(-50%, -50%) translateZ(40px);
+}
+
+.ambient-depth__spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--depth-spark);
+  box-shadow: 0 0 16px var(--depth-spark);
+}
+
+.ambient-depth__spark--one {
+  top: 14%;
+  right: 18%;
+  transform: translateZ(50px);
+}
+
+.ambient-depth__spark--two {
+  bottom: 16%;
+  left: 14%;
+  width: 6px;
+  height: 6px;
+  opacity: 0.7;
+  transform: translateZ(30px);
+}
+
+.ambient-depth--patient .ambient-depth__glow { opacity: 0.4; }
+
+.ambient-depth--psychologist { opacity: 0.6; }
+
+.ambient-depth--psychologist .ambient-depth__spark { opacity: 0.35; }
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-1%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.02);
+  }
+}
