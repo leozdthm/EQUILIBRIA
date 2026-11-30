@@ -21,7 +21,8 @@
 - Higiene del repositorio en `chore/higiene-repo`: `.gitignore` ampliado para excluir `.env`, `.env.*` (con `.env.example` permitido), archivos locales, `Thumbs.db`, registros rotados y rutas locales de la CLI de Supabase; `.env.example` creado sin valores.
 - `README.md` propio en español en lugar del de la plantilla de Vite: estado de prototipo con datos ficticios, comandos, estructura real, enlaces a `AGENTS.md` y `MEMORY/`, nota de seguridad y crédito a AutoDev.
 - Fase 2 del rediseño 3D en `feature/rediseno-3d`: componente reutilizable `AmbientDepth` en `src/shared/visuals/` con capas SVG y CSS 3D, cargado de forma diferida en el login; deriva autónoma en móvil, seguimiento solo de ratón y pausa con `IntersectionObserver`, Page Visibility, `prefers-reduced-motion` y `Save-Data`. `MEMORY/design.md` ampliado con una sola línea.
-- Corrección de legibilidad previa a la Fase 3: el visual del login pasa de superposición a franja inferior sin texto; `AmbientDepth` queda con la regla de no colocar brillo, líneas ni nodos detrás de texto o datos. Contraste mínimo medido: 11,08:1 en cuatro fases a 1440 y 390 px. Fase 3 (paneles) pendiente.
+- Corrección de legibilidad previa a la Fase 3: el visual del login pasa de superposición a franja inferior sin texto; `AmbientDepth` queda con la regla de no colocar brillo, líneas ni nodos detrás de texto o datos. Contraste mínimo medido: 11,08:1 en cuatro fases a 1440 y 390 px.
+- Fase 3 del rediseño 3D en `feature/rediseno-3d`: variantes `patient` y `psychologist` de `AmbientDepth` en franjas propias sin texto; profundidad sutil de tarjetas con hover CSS desactivable con movimiento reducido. Sin archivos nuevos, sin cambios de textos ni de datos y sin tocar el inicio.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
@@ -42,6 +43,13 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la Fase 3 del rediseño 3D (2026-11-29)
+- `npm run lint` sin errores ni advertencias; `npm run build` correcto con 2206 módulos. JS principal 291,44 kB (90,51 kB gzip), CSS principal 41,49 kB (10,03 kB gzip), chunks de `AmbientDepth` 3,66 kB / 1,32 kB gzip (JS) y 2,58 kB / 0,87 kB gzip (CSS). `HeroVisual` sigue en 2,48 kB / 0,93 kB gzip.
+- Recorrido headless con login ficticio en `/dashboard-paciente` y `/dashboard-psicologa`, a 1440 × 900 y 390 × 844: `scrollWidth` = ancho del viewport en los cuatro casos, ningún texto de la tarjeta o del aviso intersecta la franja del visual, y el slot y el visual cargado coinciden salvo el borde de 1 px del slot.
+- Contraste medido sobre píxeles reales en tres fases de la animación (0, 6 y 12 s de 18 s), a 1440 y 390 px y en ambos paneles: mínimo 5,34:1, por encima de AA. El color de cada texto se comparó con el fondo real de su elemento contenedor.
+- El visual queda `aria-hidden="true"` y sin elementos enfocables en los cuatro casos; el foco visible lo mantiene la regla global `:focus-visible` (contorno de 3 px).
+- Con `prefers-reduced-motion: reduce` el visual queda sin `is-active` y con `animation-play-state: paused`. Al desplazar la franja fuera de pantalla a 390 × 300 también queda pausado. Page Visibility y `Save-Data` siguen cubiertos por el mismo componente.
 
 ## Verificación de la corrección de contraste (2026-11-29)
 - `npm run lint` sin errores ni advertencias; `npm run build` correcto con 2206 módulos: JS principal 290,62 kB (90,42 kB gzip), CSS principal 40,84 kB (9,93 kB gzip), chunks de `AmbientDepth` 3,66 kB / 1,32 kB gzip (JS) y 2,58 kB / 0,87 kB gzip (CSS).
@@ -124,6 +132,7 @@
 - `npm run dev` recorrido en Chrome headless: `/dashboard-paciente` sin sesión redirige a `/login`; login como `paciente@equilibria.com` abre el panel del paciente; login como `luisa@equilibria.com` abre el panel de la psicóloga. Logos cargados y sin errores en consola.
 
 ## Errores
+- **Error de lint `no-extra-boolean-cast` en el hook auxiliar de inclinación descartado.** Causa: `Boolean(connection?.saveData)` era redundante dentro de `setEnabled`. Solución: eliminar el hook completo; la profundidad de las tarjetas se resolvió con hover CSS en `index.css`, sin archivos nuevos, y `npm run lint` volvió a quedar limpio.
 - **Insignias de la barra lateral cortadas y correo elipsado en móvil.** Causa: los elementos de `.dashboard-page__nav-item` tenían `min-width: auto` dentro de una rejilla y alcanzaban 266 px en una barra de 260 px, y en 390 px el correo completo competía por espacio con el menú y el título. Solución: `min-width: 0` con `flex-wrap: wrap` en los elementos del menú, `white-space: nowrap` en la insignia y ocultar `.dashboard-page__user-email` hasta 480 px; se volvió a medir a 1440 × 900 y 390 × 844 sin recortes.
 - **Estilos de los paneles sobrescritos por `components.css` en escritorio.** Causa: `main.jsx` importa `index.css` antes que `components.css`, y reglas como `.ui-button` y `.ui-card` tenían la misma especificidad que las nuevas clases de panel, por lo que el botón de menú seguía visible y las tarjetas conservaban su sombra. Solución: prefijar las reglas afectadas con `.dashboard-page` para subir la especificidad y fijar `width: 260px` al panel lateral en escritorio; se verificó de nuevo a 390 × 844 y 1440 × 900.
 - **Mediciones prematuras en el recorrido headless.** Causa: el panel lateral todavía estaba terminando su transición de 320 ms al medirlo después de cambiar el viewport, y el script interpolaba funciones flecha sin paréntesis. Solución: esperar 700 ms tras el cambio de tamaño y envolver las funciones inyectadas entre paréntesis o asignarlas a una constante antes de usarlas.

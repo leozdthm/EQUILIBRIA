@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
 import Card from '../../shared/components/Card';
 import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from '../auth/useAuth';
+
+const AmbientDepth = lazy(() => import('../../shared/visuals/AmbientDepth'));
 
 const TABS = [
   { id: 'home', label: 'Tablero', icon: 'dashboard' },
@@ -73,7 +75,7 @@ function PsychologistDashboard() {
   };
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page dashboard-page--depth">
       {isSidebarOpen && (
         <button
           type="button"
@@ -158,6 +160,12 @@ function PsychologistDashboard() {
                 <p>Visión rápida de pacientes, solicitudes y sesiones del día.</p>
               </div>
               <Button variant="secondary" aria-disabled="true">Ver agenda completa</Button>
+            </div>
+
+            <div className="dashboard-page__visual-slot dashboard-page__visual-slot--psychologist ambient-depth-slot" aria-hidden="true">
+              <Suspense fallback={<div className="ambient-depth ambient-depth--psychologist ambient-depth--fallback" aria-hidden="true" />}>
+                <AmbientDepth variant="psychologist" />
+              </Suspense>
             </div>
 
             <div className="dashboard-page__example">

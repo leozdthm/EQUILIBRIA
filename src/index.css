@@ -656,6 +656,34 @@ svg {
 
 .dashboard-page__hero-head .ui-button { justify-self: start; }
 
+.dashboard-page--depth .dashboard-page__main {
+  perspective: 1200px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-page--depth .dashboard-page__grid .ui-card {
+    transform-style: preserve-3d;
+    transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+
+  .dashboard-page--depth .dashboard-page__grid .ui-card:hover {
+    transform: translateY(-2px) rotateX(1.5deg);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.dashboard-page__visual-slot {
+  height: 140px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-soft);
+}
+
+.dashboard-page__visual-slot--psychologist {
+  height: 104px;
+  opacity: 0.75;
+}
+
 .dashboard-page__eyebrow {
   display: inline-block;
   margin-bottom: var(--space-2);

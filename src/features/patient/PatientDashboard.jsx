@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
 import Card from '../../shared/components/Card';
@@ -6,6 +6,8 @@ import Field from '../../shared/components/Field';
 import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from '../auth/useAuth';
+
+const AmbientDepth = lazy(() => import('../../shared/visuals/AmbientDepth'));
 
 const TABS = [
   { id: 'summary', label: 'Resumen', icon: 'dashboard' },
@@ -63,7 +65,7 @@ function PatientDashboard() {
   };
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page dashboard-page--depth">
       {isSidebarOpen && (
         <button
           type="button"
@@ -150,6 +152,12 @@ function PatientDashboard() {
               <Button variant="secondary" aria-disabled="true">
                 Ir a mi próxima sesión
               </Button>
+            </div>
+
+            <div className="dashboard-page__visual-slot ambient-depth-slot" aria-hidden="true">
+              <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
+                <AmbientDepth variant="patient" />
+              </Suspense>
             </div>
 
             <div className="dashboard-page__example">

@@ -36,6 +36,7 @@ El rediseño del sitio está en curso: Fases 1 a 3b completadas. Las secciones m
 - Iconos SVG de un solo set coherente en todo el sitio.
 - Un único elemento 3D protagonista en el inicio, que reacciona al cursor o al giro del celular; carga diferida y alternativa estática en equipos lentos o con movimiento reducido.
 - Ampliación aprobada el 2026-11-29: el lenguaje 3D se extiende al login y a los paneles como variante ambiental secundaria de `AmbientDepth`; el protagonista sigue siendo `HeroVisual` en el inicio.
+- Fase 3 aprobada el 2026-11-29: en los paneles el visual vive en una franja propia sin texto ni datos, y la profundidad de las tarjetas es un hover sutil en CSS que se desactiva con `prefers-reduced-motion`.
 
 ## Tipografía
 
