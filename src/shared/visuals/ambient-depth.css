@@ -1,4 +1,5 @@
-/* Visual ambiental reutilizable: capas SVG + transformaciones CSS 3D. */
+/* Visual ambiental reutilizable: capas SVG + transformaciones CSS 3D.
+   Se usa solo en zonas sin texto ni datos; nunca se superpone al contenido. */
 .ambient-depth {
   --depth-tilt-x: 0deg;
   --depth-tilt-y: 0deg;

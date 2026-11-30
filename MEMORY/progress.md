@@ -20,7 +20,8 @@
 - Ajustes visuales posteriores a la revisión en `fix/ajustes-visuales` desde `main`: insignias de la barra lateral sin corte, CTA con `aria-disabled` y contraste AA, saludos con nombres de ejemplo y correo oculto a 390 px. Registrada la decisión Manrope frente a Montserrat.
 - Higiene del repositorio en `chore/higiene-repo`: `.gitignore` ampliado para excluir `.env`, `.env.*` (con `.env.example` permitido), archivos locales, `Thumbs.db`, registros rotados y rutas locales de la CLI de Supabase; `.env.example` creado sin valores.
 - `README.md` propio en español en lugar del de la plantilla de Vite: estado de prototipo con datos ficticios, comandos, estructura real, enlaces a `AGENTS.md` y `MEMORY/`, nota de seguridad y crédito a AutoDev.
-- Fase 2 del rediseño 3D en `feature/rediseno-3d`: componente reutilizable `AmbientDepth` en `src/shared/visuals/` con capas SVG y CSS 3D, cargado de forma diferida en el login; deriva autónoma en móvil, seguimiento solo de ratón y pausa con `IntersectionObserver`, Page Visibility, `prefers-reduced-motion` y `Save-Data`. `MEMORY/design.md` ampliado con una sola línea. Fase 3 (paneles) pendiente.
+- Fase 2 del rediseño 3D en `feature/rediseno-3d`: componente reutilizable `AmbientDepth` en `src/shared/visuals/` con capas SVG y CSS 3D, cargado de forma diferida en el login; deriva autónoma en móvil, seguimiento solo de ratón y pausa con `IntersectionObserver`, Page Visibility, `prefers-reduced-motion` y `Save-Data`. `MEMORY/design.md` ampliado con una sola línea.
+- Corrección de legibilidad previa a la Fase 3: el visual del login pasa de superposición a franja inferior sin texto; `AmbientDepth` queda con la regla de no colocar brillo, líneas ni nodos detrás de texto o datos. Contraste mínimo medido: 11,08:1 en cuatro fases a 1440 y 390 px. Fase 3 (paneles) pendiente.
 
 ## En curso
 - Revisar y ajustar los ficheros de contexto.
@@ -41,6 +42,12 @@
 ## Por verificar
 - Que el `.git` sobrante de la carpeta padre en el equipo de Leon ya fue eliminado.
 - `src/shared/assets/brand/autodev/autodev-logo-mono.svg` cambió durante la Fase 3b fuera de este trabajo y quedó sin incluir en los commits; el usuario confirmó que lo resolvió y que no debe modificarse desde aquí.
+
+## Verificación de la corrección de contraste (2026-11-29)
+- `npm run lint` sin errores ni advertencias; `npm run build` correcto con 2206 módulos: JS principal 290,62 kB (90,42 kB gzip), CSS principal 40,84 kB (9,93 kB gzip), chunks de `AmbientDepth` 3,66 kB / 1,32 kB gzip (JS) y 2,58 kB / 0,87 kB gzip (CSS).
+- Capturas headless en 1440 × 900 y 390 × 844 en cuatro fases de la animación de 18 s: 0, 4,5, 9 y 13,5 s. Se congeló cada fase con `animation-delay` negativo y `animation-play-state: paused` para medir el peor instante.
+- Se comparó el color calculado de `h2`, el párrafo y los elementos de la lista contra píxeles reales del fondo en los márgenes del panel. Todas las muestras dieron `rgb(14, 36, 50)`; el contraste mínimo fue 11,08:1 en ambos anchos. El blanco del `h2` queda por encima de ese valor.
+- Sin cambios de textos ni de tamaños de letra; el slot y el fallback siguen ocupando exactamente la misma franja inferior.
 
 ## Verificación de la Fase 2 del rediseño 3D (2026-11-29)
 - Antes: `npm run build` con 2204 módulos; JS principal 290,08 kB (90,22 kB gzip), CSS principal 40,31 kB (9,80 kB gzip) y chunk de `HeroVisual` 2,48 kB (0,93 kB gzip).

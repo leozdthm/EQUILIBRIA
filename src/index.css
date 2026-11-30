@@ -237,16 +237,18 @@ svg {
   isolation: isolate;
 }
 
-.auth-page__panel--depth > :not(.ambient-depth-slot) {
+.ambient-depth-slot {
   position: relative;
-  z-index: 1;
+  z-index: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.ambient-depth-slot {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+.ambient-depth-slot--login {
+  height: 168px;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-md);
 }
 
 .ambient-depth {

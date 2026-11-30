@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './ambient-depth.css';
 
+// Regla del componente: solo se monta en slots reservados, nunca detrás de texto ni de datos.
+
 const LINKS = [
   [160, 160, 62, 82],
   [160, 160, 116, 56],

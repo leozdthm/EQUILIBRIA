@@ -29,11 +29,6 @@ function LoginPage() {
     <main className="auth-page">
       <div className="auth-page__shell">
         <aside className="auth-page__panel auth-page__panel--depth" aria-labelledby="login-panel-title">
-          <div className="ambient-depth-slot" aria-hidden="true">
-            <Suspense fallback={<div className="ambient-depth ambient-depth--login ambient-depth--fallback" aria-hidden="true" />}>
-              <AmbientDepth variant="login" />
-            </Suspense>
-          </div>
           <span className="auth-page__logo-chip">
             <img src={logo} alt="Logo de EquilibrIA" />
           </span>
@@ -47,6 +42,11 @@ function LoginPage() {
             <li><Icon name="video" size={18} /> Videollamadas <b className="auth-page__soon">Próximamente</b></li>
             <li><Icon name="sparkles" size={18} /> Asistente de IA supervisado <b className="auth-page__soon">Próximamente</b></li>
           </ul>
+          <div className="ambient-depth-slot ambient-depth-slot--login" aria-hidden="true">
+            <Suspense fallback={<div className="ambient-depth ambient-depth--login ambient-depth--fallback" aria-hidden="true" />}>
+              <AmbientDepth variant="login" />
+            </Suspense>
+          </div>
         </aside>
 
         <Card as="section" tone="default" className="auth-page__form-card">
