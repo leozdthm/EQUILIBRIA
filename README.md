@@ -1,16 +1,48 @@
-# React + Vite
+# EquilibrIA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+EquilibrIA es una plataforma web para atención psicológica. Su propósito es acercar a las personas a profesionales de salud mental en Colombia y Latinoamérica, con una interfaz serena y clara.
 
-Currently, two official plugins are available:
+> **Estado actual:** prototipo en desarrollo. Todavía no hay backend conectado y los listados, las métricas y los usuarios son datos ficticios de ejemplo. No hay despliegue publicado.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Cómo ejecutarlo
 
-## React Compiler
+Necesitas Node.js y npm instalados.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+El servidor de desarrollo queda disponible en `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Comando | Qué hace |
+| --- | --- |
+| `npm install` | Instala las dependencias del proyecto. |
+| `npm run dev` | Inicia el servidor de desarrollo. |
+| `npm run lint` | Revisa el código con ESLint. |
+| `npm run build` | Genera la compilación de producción en `dist/`. |
+| `npm run preview` | Sirve localmente la compilación generada. |
+
+## Estructura de carpetas
+
+- `src/main.jsx` y `src/index.css`: punto de entrada y estilos globales.
+- `src/app/`: rutas y proveedores globales (`App.jsx`, `App.css`).
+- `src/features/auth/`: inicio de sesión, registro, contexto de autenticación y ruta protegida.
+- `src/features/landing/`: página de inicio y sus estilos.
+- `src/features/patient/`: panel del paciente.
+- `src/features/psychologist/`: panel de la psicóloga.
+- `src/shared/components/`: componentes compartidos (botones, tarjetas, campos, encabezado, pie e iconos).
+- `src/shared/assets/`: logo de EquilibrIA y logotipos de AutoDev.
+- `public/` y `src/assets/`: archivos estáticos heredados de la plantilla de Vite, pendientes de limpieza.
+- `docs/`, `supabase/` y `tests/`: espacios preparados para documentación, base de datos y pruebas.
+- `MEMORY/`: contexto, decisiones, progreso y diseño del proyecto.
+
+Las convenciones de trabajo están en [AGENTS.md](AGENTS.md) y el historial del proyecto en la carpeta [MEMORY/](MEMORY/).
+
+## Seguridad
+
+Este repositorio es público: nunca subas archivos `.env` ni valores reales de claves, tokens o contraseñas. Tampoco publiques datos reales de pacientes en código, ejemplos, pruebas ni capturas; usa solo datos ficticios. El archivo `.env.example` es únicamente una referencia y no contiene valores.
+
+## Crédito
+
+Desarrollado por AutoDev.
