@@ -1082,6 +1082,31 @@ svg {
 }
 .dashboard-page--patient .dashboard-page__notice-close:hover { background: rgba(31, 122, 90, 0.08); }
 
+/* Historial */
+.dashboard-page--patient .dashboard-page__timeline-group { display: grid; gap: var(--space-4); }
+.dashboard-page--patient .dashboard-page__timeline-head { display: flex; align-items: center; gap: var(--space-3); }
+.dashboard-page--patient .dashboard-page__timeline-head h3 { margin: 0; font-size: var(--text-xl); }
+.dashboard-page--patient .dashboard-page__timeline-count {
+  display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; padding: 0 8px;
+  border-radius: var(--radius-pill); background: var(--color-mist); color: var(--color-navy); font-size: var(--text-xs); font-weight: var(--weight-bold);
+}
+.dashboard-page--patient .dashboard-page__timeline { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.dashboard-page--patient .dashboard-page__timeline-item { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.dashboard-page--patient .dashboard-page__timeline-item:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 34px; bottom: -18px; width: 2px; background: var(--color-border); }
+.dashboard-page--patient .dashboard-page__timeline-marker {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-pill);
+  background: var(--color-surface); border: 2px solid var(--color-mist); color: var(--color-steel); z-index: 1;
+}
+.dashboard-page--patient .dashboard-page__timeline-item--success .dashboard-page__timeline-marker { border-color: rgba(31, 122, 90, 0.35); color: var(--color-success); background: var(--color-success-soft); }
+.dashboard-page--patient .dashboard-page__timeline-item--warning .dashboard-page__timeline-marker { border-color: rgba(138, 90, 0, 0.3); color: var(--color-warning); background: var(--color-warning-soft); }
+.dashboard-page--patient .dashboard-page__timeline-item--info .dashboard-page__timeline-marker { border-color: rgba(54, 91, 114, 0.3); color: var(--color-steel); background: #edf4f8; }
+.dashboard-page--patient .dashboard-page__appointment { border-left: 4px solid var(--color-border); }
+.dashboard-page--patient .dashboard-page__timeline-item--success .dashboard-page__appointment { border-left-color: var(--color-success); }
+.dashboard-page--patient .dashboard-page__timeline-item--warning .dashboard-page__appointment { border-left-color: var(--color-warning); }
+.dashboard-page--patient .dashboard-page__timeline-item--info .dashboard-page__appointment { border-left-color: var(--color-steel); }
+.dashboard-page--patient .dashboard-page__timeline-item--neutral .dashboard-page__appointment { border-left-color: var(--color-mist); }
+.dashboard-page--patient .dashboard-page__empty { margin: 0; padding: var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-md); color: var(--color-text-muted); font-size: var(--text-sm); }
+
 @media (min-width: 700px) {
   .dashboard-page--patient .dashboard-page__hero--welcome {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);

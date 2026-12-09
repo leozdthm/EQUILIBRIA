@@ -448,36 +448,74 @@ function PatientDashboard() {
 
         {activeTab === 'history' && (
           <div className="dashboard-page__tab-panel">
-            <Card>
-              <div className="dashboard-page__panel-head">
-                <div>
-                  <span className="dashboard-page__eyebrow">Seguimiento</span>
-                  <h2>Mis citas</h2>
-                  <p>Revisa tu historial y el estado de cada sesi├│n.</p>
-                </div>
-                <Badge tone="example">{appointments.length} registros ficticios</Badge>
+            <div className="dashboard-page__panel-head">
+              <div>
+                <span className="dashboard-page__eyebrow">Seguimiento</span>
+                <h2>Mis citas</h2>
+                <p>Revisa tu historial y el estado de cada sesión.</p>
               </div>
-              <div className="dashboard-page__list">
-                {appointments.length === 0 ? (
-                  <p>No tienes citas programadas.</p>
-                ) : (
-                  appointments.map((app) => (
-                    <article key={app.id} className="ui-card ui-card--soft dashboard-page__appointment">
-                      <div className="dashboard-page__appointment-head">
-                        <div>
-                          <span className="dashboard-page__appointment-date">{app.date}</span>
-                          <span className="dashboard-page__appointment-meta">
-                            {app.psychologist} ┬À {app.type}
-                          </span>
+              <Badge tone="example">{appointments.length} registros ficticios</Badge>
+            </div>
+
+            <section className="dashboard-page__timeline-group" aria-labelledby="citas-proximas">
+              <div className="dashboard-page__timeline-head">
+                <h3 id="citas-proximas">Próximas</h3>
+                <span className="dashboard-page__timeline-count">{upcomingAppointments.length}</span>
+              </div>
+              {upcomingAppointments.length === 0 ? (
+                <p className="dashboard-page__empty">No tienes citas próximas por ahora.</p>
+              ) : (
+                <ol className="dashboard-page__timeline">
+                  {upcomingAppointments.map((app) => (
+                    <li key={app.id} className={`dashboard-page__timeline-item dashboard-page__timeline-item--${statusTone(app.status)}`}>
+                      <span className="dashboard-page__timeline-marker" aria-hidden="true">
+                        <Icon name={statusIcon(app.status)} size={16} />
+                      </span>
+                      <article className="ui-card ui-card--soft dashboard-page__appointment">
+                        <div className="dashboard-page__appointment-head">
+                          <div>
+                            <span className="dashboard-page__appointment-date">{app.date}</span>
+                            <AppointmentMeta appointment={app} />
+                          </div>
+                          <Badge tone={statusTone(app.status)} icon={statusIcon(app.status)}>{app.status}</Badge>
                         </div>
-                        <Badge tone={statusTone(app.status)}>{app.status}</Badge>
-                      </div>
-                      <p className="dashboard-page__appointment-notes">{app.notes}</p>
-                    </article>
-                  ))
-                )}
+                        <p className="dashboard-page__appointment-notes">{app.notes}</p>
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+
+            <section className="dashboard-page__timeline-group" aria-labelledby="citas-anteriores">
+              <div className="dashboard-page__timeline-head">
+                <h3 id="citas-anteriores">Anteriores</h3>
+                <span className="dashboard-page__timeline-count">{pastAppointments.length}</span>
               </div>
-            </Card>
+              {pastAppointments.length === 0 ? (
+                <p className="dashboard-page__empty">Aún no hay citas anteriores.</p>
+              ) : (
+                <ol className="dashboard-page__timeline">
+                  {pastAppointments.map((app) => (
+                    <li key={app.id} className={`dashboard-page__timeline-item dashboard-page__timeline-item--${statusTone(app.status)}`}>
+                      <span className="dashboard-page__timeline-marker" aria-hidden="true">
+                        <Icon name={statusIcon(app.status)} size={16} />
+                      </span>
+                      <article className="ui-card ui-card--soft dashboard-page__appointment">
+                        <div className="dashboard-page__appointment-head">
+                          <div>
+                            <span className="dashboard-page__appointment-date">{app.date}</span>
+                            <AppointmentMeta appointment={app} />
+                          </div>
+                          <Badge tone={statusTone(app.status)} icon={statusIcon(app.status)}>{app.status}</Badge>
+                        </div>
+                        <p className="dashboard-page__appointment-notes">{app.notes}</p>
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
           </div>
         )}
 
