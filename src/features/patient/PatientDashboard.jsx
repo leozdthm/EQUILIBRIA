@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
 import Card from '../../shared/components/Card';
@@ -16,18 +16,97 @@ const TABS = [
   { id: 'meet', label: 'Sala virtual', icon: 'video' },
 ];
 
-const STATS = [
-  { id: 'next', label: 'Próxima sesión', value: '20 Nov, 10:00 AM', detail: 'Con profesional de ejemplo', icon: 'calendarCheck' },
-  { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
-  { id: 'progress', label: 'Progreso', value: '78%', detail: 'Mejorando semana a semana', icon: 'heartPulse' },
-  { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
+const QUICK_ACTIONS = [
+  {
+    id: 'breath',
+    title: 'Respira',
+    detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estrés.',
+    icon: 'heartPulse',
+    tag: 'Práctica breve',
+  },
+  {
+    id: 'journal',
+    title: 'Registro diario',
+    detail: 'Escribe cómo te sientes hoy para darle seguimiento a tu estado.',
+    icon: 'file',
+    tag: 'Consejo',
+  },
+  {
+    id: 'tip',
+    title: 'Consejo del día',
+    detail: 'Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.',
+    icon: 'sparkles',
+    tag: 'Consejo',
+  },
 ];
 
-const QUICK_ACTIONS = [
-  { id: 'breath', title: 'Respira', detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estrés.', icon: 'heartPulse' },
-  { id: 'journal', title: 'Registro diario', detail: 'Escribe cómo te sientes hoy para darle seguimiento a tu estado.', icon: 'file' },
-  { id: 'tip', title: 'Consejo del día', detail: 'Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.', icon: 'sparkles' },
-];
+function formatAppointmentDate(date) {
+  return new Intl.DateTimeFormat('es-CO', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date);
+}
+
+function relativeAppointmentDate(daysFromToday, hour, minute) {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + daysFromToday);
+  date.setHours(hour, minute, 0, 0);
+  return formatAppointmentDate(date);
+}
+
+function buildInitialAppointments() {
+  return [
+    {
+      id: 1,
+      date: relativeAppointmentDate(3, 10, 0),
+      sortAt: 3,
+      status: 'Confirmada',
+      notes: 'Sesión regular de seguimiento',
+      psychologist: 'Profesional de ejemplo',
+      type: 'Virtual',
+    },
+    {
+      id: 2,
+      date: relativeAppointmentDate(10, 16, 0),
+      sortAt: 10,
+      status: 'Pendiente',
+      notes: 'Revisión mensual y evaluación de progreso',
+      psychologist: 'Profesional de ejemplo',
+      type: 'Virtual',
+    },
+    {
+      id: 3,
+      date: relativeAppointmentDate(-5, 14, 0),
+      sortAt: -5,
+      status: 'Completada',
+      notes: 'Terapia cognitivo-conductual para ansiedad',
+      psychologist: 'Profesional de ejemplo',
+      type: 'Virtual',
+    },
+    {
+      id: 4,
+      date: relativeAppointmentDate(-12, 11, 30),
+      sortAt: -12,
+      status: 'Completada',
+      notes: 'Seguimiento y plan de tratamiento',
+      psychologist: 'Profesional de ejemplo',
+      type: 'Presencial',
+    },
+    {
+      id: 5,
+      date: relativeAppointmentDate(-20, 10, 0),
+      sortAt: -20,
+      status: 'Completada',
+      notes: 'Primera consulta - evaluación inicial',
+      psychologist: 'Profesional de ejemplo',
+      type: 'Virtual',
+    },
+  ];
+}
 
 function statusTone(status) {
   if (status === 'Confirmada') return 'success';
@@ -36,18 +115,72 @@ function statusTone(status) {
   return 'neutral';
 }
 
+function statusIcon(status) {
+  if (status === 'Confirmada') return 'calendarCheck';
+  if (status === 'Pendiente') return 'clock';
+  if (status === 'Solicitada') return 'calendar';
+  return 'checkCircle';
+}
+
+function ProgressRing({ value }) {
+  const radius = 34;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (value / 100) * circumference;
+
+  return (
+    <div className="dashboard-page__progress">
+      <svg className="dashboard-page__progress-ring" viewBox="0 0 84 84" aria-hidden="true" focusable="false">
+        <circle className="dashboard-page__progress-track" cx="42" cy="42" r={radius} />
+        <circle
+          className="dashboard-page__progress-value"
+          cx="42"
+          cy="42"
+          r={radius}
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <div className="dashboard-page__progress-label">
+        <strong>{value}%</strong>
+        <span>de avance</span>
+      </div>
+    </div>
+  );
+}
+
+function AppointmentMeta({ appointment }) {
+  if (!appointment.psychologist && !appointment.type) {
+    return <span className="dashboard-page__appointment-meta">Pendiente de asignación</span>;
+  }
+
+  return (
+    <span className="dashboard-page__appointment-meta">
+      {appointment.psychologist || 'Profesional por confirmar'}
+      {appointment.type ? ` · ${appointment.type}` : ''}
+    </span>
+  );
+}
+
 function PatientDashboard() {
   const [reason, setReason] = useState('');
   const [activeTab, setActiveTab] = useState('summary');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [appointments, setAppointments] = useState([
-    { id: 1, date: '2024-06-15 10:00 AM', status: 'Confirmada', notes: 'Sesión regular de seguimiento', psychologist: 'Profesional de ejemplo', type: 'Presencial' },
-    { id: 2, date: '2024-06-22 04:00 PM', status: 'Confirmada', notes: 'Terapia cognitivo-conductual para ansiedad', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
-    { id: 3, date: '2024-06-29 02:00 PM', status: 'Pendiente', notes: 'Revisión mensual y evaluación de progreso', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
-    { id: 4, date: '2024-05-18 11:30 AM', status: 'Completada', notes: 'Primera consulta - evaluación inicial', psychologist: 'Profesional de ejemplo', type: 'Virtual' },
-    { id: 5, date: '2024-05-25 03:00 PM', status: 'Completada', notes: 'Seguimiento y plan de tratamiento', psychologist: 'Profesional de ejemplo', type: 'Presencial' },
-  ]);
+  const [requestNotice, setRequestNotice] = useState('');
+  const [appointments, setAppointments] = useState(buildInitialAppointments);
+  const noticeTimerRef = useRef(null);
   const { user, logout } = useAuth();
+
+  useEffect(() => () => {
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+  }, []);
+
+  const dismissNotice = () => {
+    if (noticeTimerRef.current) {
+      window.clearTimeout(noticeTimerRef.current);
+      noticeTimerRef.current = null;
+    }
+    setRequestNotice('');
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -55,17 +188,49 @@ function PatientDashboard() {
     const newAppointment = {
       id: Date.now(),
       date: 'Por confirmar',
+      sortAt: 99,
       status: 'Solicitada',
       notes: reason,
+      psychologist: '',
+      type: '',
     };
 
-    setAppointments([newAppointment, ...appointments]);
-    alert('Tu solicitud ha sido enviada. La psicóloga confirmará la fecha pronto.');
+    setAppointments((current) => [newAppointment, ...current]);
     setReason('');
+    setRequestNotice('Tu solicitud ha sido enviada. La psicóloga confirmará la fecha pronto.');
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => {
+      setRequestNotice('');
+      noticeTimerRef.current = null;
+    }, 6000);
   };
 
+  const upcomingAppointments = appointments
+    .filter((app) => app.status !== 'Completada')
+    .slice()
+    .sort((a, b) => (a.sortAt ?? 99) - (b.sortAt ?? 99));
+  const pastAppointments = appointments
+    .filter((app) => app.status === 'Completada')
+    .slice()
+    .sort((a, b) => (b.sortAt ?? -99) - (a.sortAt ?? -99));
+
+  const nextSession = upcomingAppointments[0];
+  const stats = [
+    {
+      id: 'next',
+      label: 'Próxima sesión',
+      value: nextSession ? nextSession.date : 'Por confirmar',
+      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisión' : 'Con profesional de ejemplo',
+      icon: 'calendarCheck',
+      featured: true,
+    },
+    { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
+    { id: 'progress', label: 'Progreso', value: '78%', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
+    { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
+  ];
+
   return (
-    <div className="dashboard-page dashboard-page--depth">
+    <div className="dashboard-page dashboard-page--depth dashboard-page--patient">
       {isSidebarOpen && (
         <button
           type="button"
@@ -102,7 +267,10 @@ function PatientDashboard() {
               type="button"
               className={`dashboard-page__nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
               aria-current={activeTab === tab.id ? 'page' : undefined}
-              onClick={() => { setActiveTab(tab.id); setIsSidebarOpen(false); }}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setIsSidebarOpen(false);
+              }}
             >
               <Icon name={tab.icon} size={18} />
               <span>{tab.label}</span>
@@ -136,29 +304,32 @@ function PatientDashboard() {
           <span className="dashboard-page__user-state">
             <span className="dashboard-page__dot" aria-hidden="true" /> En línea
           </span>
-          <span className="dashboard-page__avatar" aria-hidden="true"><Icon name="user" size={18} /></span>
+          <span className="dashboard-page__avatar" aria-hidden="true">
+            <Icon name="user" size={18} />
+          </span>
         </div>
       </header>
 
-      <main id="contenido" className="dashboard-page__main">
+      <main id="contenido" className="dashboard-page__main" key={activeTab}>
         {activeTab === 'summary' && (
-          <Card className="dashboard-page__hero">
-            <div className="dashboard-page__hero-head">
-              <div>
-                <span className="dashboard-page__eyebrow">Panel paciente</span>
+          <div className="dashboard-page__tab-panel">
+            <Card tone="navy" className="dashboard-page__hero dashboard-page__hero--welcome">
+              <div className="dashboard-page__hero-copy">
+                <span className="dashboard-page__eyebrow dashboard-page__eyebrow--light">Panel paciente</span>
                 <h1>Bienvenido, Paciente de ejemplo</h1>
                 <p>Tu espacio para gestionar citas, sentirte acompañado y ver tu progreso en salud mental.</p>
+                <div className="dashboard-page__hero-actions">
+                  <Button variant="secondary" className="dashboard-page__hero-cta" aria-disabled="true">
+                    Ir a mi próxima sesión
+                  </Button>
+                </div>
               </div>
-              <Button variant="secondary" aria-disabled="true">
-                Ir a mi próxima sesión
-              </Button>
-            </div>
-
-            <div className="dashboard-page__visual-slot ambient-depth-slot" aria-hidden="true">
-              <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
-                <AmbientDepth variant="patient" />
-              </Suspense>
-            </div>
+              <div className="dashboard-page__hero-visual ambient-depth-slot dashboard-page__visual-slot--hero" aria-hidden="true">
+                <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
+                  <AmbientDepth variant="patient" />
+                </Suspense>
+              </div>
+            </Card>
 
             <div className="dashboard-page__example">
               <Badge tone="example" icon="alert">Datos ficticios</Badge>
@@ -166,102 +337,130 @@ function PatientDashboard() {
             </div>
 
             <div className="dashboard-page__grid">
-              {STATS.map((stat) => (
-                <article key={stat.id} className="ui-card ui-card--soft dashboard-page__stat">
-                  <span className="dashboard-page__stat-icon"><Icon name={stat.icon} size={18} /></span>
+              {stats.map((stat) => (
+                <article
+                  key={stat.id}
+                  className={`ui-card ui-card--soft dashboard-page__stat ${stat.featured ? 'dashboard-page__stat--featured' : ''}`}
+                >
+                  <div className="dashboard-page__stat-top">
+                    <span className="dashboard-page__stat-icon">
+                      <Icon name={stat.icon} size={18} />
+                    </span>
+                    {stat.featured && <span className="dashboard-page__stat-pill">Destacada</span>}
+                  </div>
                   <span className="dashboard-page__stat-label">{stat.label}</span>
-                  <strong>{stat.value}</strong>
+                  <strong className="dashboard-page__stat-value">{stat.value}</strong>
                   <p>{stat.detail}</p>
+                  {typeof stat.progress === 'number' && <ProgressRing value={stat.progress} />}
                 </article>
               ))}
             </div>
 
-            <h2 className="dashboard-page__subheading">Accesos rápidos</h2>
-            <div className="dashboard-page__grid">
+            <div className="dashboard-page__section-head">
+              <div>
+                <span className="dashboard-page__eyebrow">Para tu bienestar</span>
+                <h2 className="dashboard-page__subheading">Consejos y prácticas</h2>
+              </div>
+              <p className="dashboard-page__section-note">Sugerencias informativas, sin acciones automáticas.</p>
+            </div>
+
+            <div className="dashboard-page__grid dashboard-page__grid--tips">
               {QUICK_ACTIONS.map((action) => (
-                <article key={action.id} className="ui-card dashboard-page__quick">
-                  <span className="dashboard-page__stat-icon"><Icon name={action.icon} size={18} /></span>
+                <article key={action.id} className="ui-card ui-card--soft dashboard-page__quick dashboard-page__quick--tip">
+                  <div className="dashboard-page__quick-top">
+                    <span className="dashboard-page__stat-icon">
+                      <Icon name={action.icon} size={18} />
+                    </span>
+                    <span className="dashboard-page__tip-tag">{action.tag}</span>
+                  </div>
                   <h3>{action.title}</h3>
                   <p>{action.detail}</p>
                 </article>
               ))}
             </div>
-          </Card>
+          </div>
         )}
 
         {activeTab === 'request' && (
-          <Card>
-            <div className="dashboard-page__panel-head">
-              <div>
-                <span className="dashboard-page__eyebrow">Nueva solicitud</span>
-                <h2>Solicitar cita</h2>
-                <p>Cuéntanos brevemente cómo te sientes o el motivo de la consulta.</p>
+          <div className="dashboard-page__tab-panel">
+            <Card>
+              <div className="dashboard-page__panel-head">
+                <div>
+                  <span className="dashboard-page__eyebrow">Nueva solicitud</span>
+                  <h2>Solicitar cita</h2>
+                  <p>Cu├®ntanos brevemente c├│mo te sientes o el motivo de la consulta.</p>
+                </div>
+                <Badge tone="info" icon="lock">R├ípido y seguro</Badge>
               </div>
-              <Badge tone="info" icon="lock">Rápido y seguro</Badge>
-            </div>
-            <form className="dashboard-page__form" onSubmit={handleSubmit}>
-              <Field
-                label="Motivo de la consulta"
-                hint="Este prototipo no envía información a un servidor."
-                required
-              >
-                <textarea
-                  value={reason}
-                  onChange={(event) => setReason(event.target.value)}
-                  placeholder="Ej: Hola doctora, me gustaría agendar para..."
-                  rows="6"
+              <form className="dashboard-page__form" onSubmit={handleSubmit}>
+                <Field
+                  label="Motivo de la consulta"
+                  hint="Este prototipo no env├¡a informaci├│n a un servidor."
                   required
-                />
-              </Field>
-              <Button type="submit" fullWidth>
-                <Icon name="calendarCheck" size={18} /> Enviar solicitud
-              </Button>
-            </form>
-          </Card>
+                >
+                  <textarea
+                    value={reason}
+                    onChange={(event) => setReason(event.target.value)}
+                    placeholder="Ej: Hola doctora, me gustar├¡a agendar para..."
+                    rows="6"
+                    required
+                  />
+                </Field>
+                <Button type="submit" fullWidth>
+                  <Icon name="calendarCheck" size={18} /> Enviar solicitud
+                </Button>
+              </form>
+            </Card>
+          </div>
         )}
 
         {activeTab === 'history' && (
-          <Card>
-            <div className="dashboard-page__panel-head">
-              <div>
-                <span className="dashboard-page__eyebrow">Seguimiento</span>
-                <h2>Mis citas</h2>
-                <p>Revisa tu historial y el estado de cada sesión.</p>
+          <div className="dashboard-page__tab-panel">
+            <Card>
+              <div className="dashboard-page__panel-head">
+                <div>
+                  <span className="dashboard-page__eyebrow">Seguimiento</span>
+                  <h2>Mis citas</h2>
+                  <p>Revisa tu historial y el estado de cada sesi├│n.</p>
+                </div>
+                <Badge tone="example">{appointments.length} registros ficticios</Badge>
               </div>
-              <Badge tone="example">{appointments.length} registros ficticios</Badge>
-            </div>
-            <div className="dashboard-page__list">
-              {appointments.length === 0 ? (
-                <p>No tienes citas programadas.</p>
-              ) : (
-                appointments.map((app) => (
-                  <article key={app.id} className="ui-card ui-card--soft dashboard-page__appointment">
-                    <div className="dashboard-page__appointment-head">
-                      <div>
-                        <span className="dashboard-page__appointment-date">{app.date}</span>
-                        <span className="dashboard-page__appointment-meta">
-                          {app.psychologist} · {app.type}
-                        </span>
+              <div className="dashboard-page__list">
+                {appointments.length === 0 ? (
+                  <p>No tienes citas programadas.</p>
+                ) : (
+                  appointments.map((app) => (
+                    <article key={app.id} className="ui-card ui-card--soft dashboard-page__appointment">
+                      <div className="dashboard-page__appointment-head">
+                        <div>
+                          <span className="dashboard-page__appointment-date">{app.date}</span>
+                          <span className="dashboard-page__appointment-meta">
+                            {app.psychologist} ┬À {app.type}
+                          </span>
+                        </div>
+                        <Badge tone={statusTone(app.status)}>{app.status}</Badge>
                       </div>
-                      <Badge tone={statusTone(app.status)}>{app.status}</Badge>
-                    </div>
-                    <p className="dashboard-page__appointment-notes">{app.notes}</p>
-                  </article>
-                ))
-              )}
-            </div>
-          </Card>
+                      <p className="dashboard-page__appointment-notes">{app.notes}</p>
+                    </article>
+                  ))
+                )}
+              </div>
+            </Card>
+          </div>
         )}
 
         {activeTab === 'meet' && (
-          <Card tone="navy" className="dashboard-page__soon-panel">
-            <span className="dashboard-page__soon-icon"><Icon name="video" size={32} /></span>
-            <h2>Consultorio virtual</h2>
-            <p>Prepárate para tu próxima sesión online con toda la información importante.</p>
-            <Badge tone="example">Próximamente</Badge>
-            <Button variant="secondary" disabled>Unirse a la videollamada</Button>
-          </Card>
+          <div className="dashboard-page__tab-panel">
+            <Card tone="navy" className="dashboard-page__soon-panel">
+              <span className="dashboard-page__soon-icon"><Icon name="video" size={32} /></span>
+              <h2>Consultorio virtual</h2>
+              <p>Prep├írate para tu pr├│xima sesi├│n online con toda la informaci├│n importante.</p>
+              <Badge tone="example">Pr├│ximamente</Badge>
+              <Button variant="secondary" disabled>Unirse a la videollamada</Button>
+            </Card>
+          </div>
         )}
+
       </main>
 
       <footer className="dashboard-page__footer">
