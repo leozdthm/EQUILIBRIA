@@ -22,8 +22,8 @@
   position: absolute;
   inset: 6%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-rose) 0%, rgba(203, 217, 229, 0.42) 46%, transparent 72%);
-  opacity: 0.55;
+  background: radial-gradient(circle, rgba(242, 201, 221, 0.38) 0%, rgba(151, 193, 221, 0.2) 46%, transparent 72%);
+  opacity: 0.72;
 }
 
 .ambient-depth__tilt {
@@ -42,7 +42,7 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: ambientDrift 18s var(--ease-soft) infinite alternate;
+  animation: ambientDrift 24s var(--ease-soft) infinite alternate;
   animation-play-state: paused;
 }
 
@@ -57,87 +57,150 @@
   height: 100%;
   overflow: visible;
   color: var(--depth-line);
+  transform: translateZ(14px);
+  transform-origin: 50% 50%;
+}
+
+.ambient-depth.is-active .ambient-depth__web {
+  animation: ambientWeb 26s linear infinite;
 }
 
 .ambient-depth__links line {
   stroke: currentColor;
-  stroke-width: 1;
-  opacity: 0.35;
+  stroke-width: 1.4;
+  opacity: 0.62;
   vector-effect: non-scaling-stroke;
 }
 
 .ambient-depth__nodes circle {
   fill: var(--depth-node-soft);
-  opacity: 0.6;
+  opacity: 0.86;
 }
 
 .ambient-depth__nodes circle:nth-child(3n) {
   fill: var(--depth-node);
-  opacity: 0.85;
+  opacity: 0.98;
 }
 
 .ambient-depth__ring {
   position: absolute;
-  border: 1px solid var(--depth-line);
+  border: 1px solid rgba(151, 193, 221, 0.72);
   border-radius: 50%;
-  opacity: 0.4;
-  transform: rotateX(64deg) translateZ(-10px);
+  opacity: 0.72;
+  transform-style: preserve-3d;
 }
 
-.ambient-depth__ring--outer { inset: 4%; }
+.ambient-depth__ring--outer {
+  inset: 4%;
+  transform: rotateX(66deg) rotateZ(0deg) translateZ(-10px);
+}
 
 .ambient-depth__ring--inner {
   inset: 22%;
-  border-color: var(--depth-node-soft);
-  transform: rotateX(64deg) translateZ(18px);
+  border-color: rgba(203, 217, 229, 0.75);
+  transform: rotateX(66deg) rotateZ(0deg) translateZ(22px);
+}
+
+.ambient-depth.is-active .ambient-depth__ring--outer {
+  animation: ambientOrbit 28s linear infinite;
+}
+
+.ambient-depth.is-active .ambient-depth__ring--inner {
+  animation: ambientOrbitReverse 20s linear infinite;
 }
 
 .ambient-depth__core {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 22%;
+  width: 24%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-rose) 0%, transparent 70%);
-  transform: translate(-50%, -50%) translateZ(40px);
+  background: radial-gradient(circle, rgba(242, 201, 221, 0.7) 0%, rgba(61, 220, 255, 0.18) 42%, transparent 72%);
+  transform: translate(-50%, -50%) translateZ(42px);
+  opacity: 0.82;
+}
+
+.ambient-depth.is-active .ambient-depth__core {
+  animation: ambientPulse 18s ease-in-out infinite;
 }
 
 .ambient-depth__spark {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--depth-spark);
-  box-shadow: 0 0 16px var(--depth-spark);
+  box-shadow: 0 0 18px rgba(255, 92, 184, 0.55);
 }
 
 .ambient-depth__spark--one {
   top: 14%;
   right: 18%;
-  transform: translateZ(50px);
+  transform: translateZ(52px);
 }
 
 .ambient-depth__spark--two {
   bottom: 16%;
   left: 14%;
-  width: 6px;
-  height: 6px;
-  opacity: 0.7;
+  width: 7px;
+  height: 7px;
+  opacity: 0.78;
   transform: translateZ(30px);
 }
 
-.ambient-depth--patient .ambient-depth__glow { opacity: 0.4; }
+.ambient-depth.is-active .ambient-depth__spark--one {
+  animation: ambientFloat 22s ease-in-out infinite;
+}
 
-.ambient-depth--psychologist { opacity: 0.6; }
+.ambient-depth.is-active .ambient-depth__spark--two {
+  animation: ambientFloat 18s ease-in-out infinite reverse;
+}
 
-.ambient-depth--psychologist .ambient-depth__spark { opacity: 0.35; }
+.ambient-depth--patient .ambient-depth__glow { opacity: 0.48; }
+.ambient-depth--patient .ambient-depth__core { opacity: 0.65; }
+
+.ambient-depth--psychologist { opacity: 0.72; }
+.ambient-depth--psychologist .ambient-depth__spark { opacity: 0.45; }
+.ambient-depth--psychologist .ambient-depth__core { opacity: 0.55; }
 
 @keyframes ambientDrift {
   0% {
-    transform: translate3d(-1%, 0, 0) scale(1);
+    transform: translate3d(-1.2%, 0.6%, 0) scale(1);
   }
   100% {
-    transform: translate3d(1.5%, -1.5%, 0) scale(1.02);
+    transform: translate3d(1.4%, -1.2%, 0) scale(1.03);
   }
+}
+
+@keyframes ambientOrbit {
+  0% { transform: rotateX(66deg) rotateZ(0deg) translateZ(-10px); }
+  100% { transform: rotateX(66deg) rotateZ(360deg) translateZ(-10px); }
+}
+
+@keyframes ambientOrbitReverse {
+  0% { transform: rotateX(66deg) rotateZ(360deg) translateZ(22px); }
+  100% { transform: rotateX(66deg) rotateZ(0deg) translateZ(22px); }
+}
+
+@keyframes ambientPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateZ(42px) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) translateZ(42px) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes ambientWeb {
+  0% { transform: translateZ(14px) rotateZ(0deg) scale(1); }
+  50% { transform: translateZ(14px) rotateZ(4deg) scale(1.015); }
+  100% { transform: translateZ(14px) rotateZ(0deg) scale(1); }
+}
+
+@keyframes ambientFloat {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }

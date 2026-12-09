@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
 import Card from '../../shared/components/Card';
-import Field from '../../shared/components/Field';
 import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from './useAuth';
@@ -11,6 +9,7 @@ import { useAuth } from './useAuth';
 function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState('patient');
   const [error, setError] = useState('');
   const { register } = useAuth();
@@ -45,34 +44,65 @@ function RegisterPage() {
 
         <Card as="section" tone="default" className="auth-page__form-card">
           <div className="auth-page__form-heading">
-            <span className="auth-page__eyebrow">Crear cuenta</span>
-            <h1>Crear una Cuenta</h1>
-            <p>Regístrate para empezar a usar Equilibria.</p>
+            <span className="auth-page__eyebrow auth-page__reveal" style={{ '--reveal-delay': '0ms' }}>
+              <Icon name="user" size={14} />
+              Crear cuenta
+            </span>
+            <h1 className="auth-page__reveal" style={{ '--reveal-delay': '70ms' }}>
+              Crea tu cuenta en <span className="auth-page__brand-mark">EquilibrIA</span>
+            </h1>
+            <p className="auth-page__subtitle auth-page__reveal" style={{ '--reveal-delay': '140ms' }}>
+              Regístrate para empezar a usar EquilibrIA.
+            </p>
           </div>
 
           <form className="auth-page__form" onSubmit={handleRegister}>
-            <Field label="Correo electrónico" required>
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="nombre@correo.com"
-                autoComplete="email"
-                required
-              />
-            </Field>
-            <Field label="Contraseña" required>
-              <input
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Contraseña"
-                autoComplete="new-password"
-                required
-              />
-            </Field>
+            <div className="ui-field auth-page__field auth-page__reveal" style={{ '--reveal-delay': '210ms' }}>
+              <label className="ui-field__label" htmlFor="register-email">
+                Correo electrónico <span aria-hidden="true">*</span>
+              </label>
+              <div className="auth-page__input-shell">
+                <Icon name="mail" size={18} className="auth-page__input-icon" />
+                <input
+                  id="register-email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="nombre@correo.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+            </div>
 
-            <fieldset className="auth-page__roles">
+            <div className="ui-field auth-page__field auth-page__reveal" style={{ '--reveal-delay': '280ms' }}>
+              <label className="ui-field__label" htmlFor="register-password">
+                Contraseña <span aria-hidden="true">*</span>
+              </label>
+              <div className="auth-page__input-shell auth-page__input-shell--password">
+                <Icon name="lock" size={18} className="auth-page__input-icon" />
+                <input
+                  id="register-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Contraseña"
+                  autoComplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="auth-page__toggle-password"
+                  aria-pressed={showPassword}
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  onClick={() => setShowPassword((current) => !current)}
+                >
+                  <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} />
+                </button>
+              </div>
+            </div>
+
+            <fieldset className="auth-page__roles auth-page__reveal" style={{ '--reveal-delay': '340ms' }}>
               <legend>Selecciona tu rol:</legend>
               <label className="auth-page__role">
                 <input
@@ -97,22 +127,33 @@ function RegisterPage() {
             </fieldset>
 
             {error && (
-              <p className="auth-page__error" role="alert">
+              <p className="auth-page__error auth-page__reveal" style={{ '--reveal-delay': '380ms' }} role="alert">
                 <Icon name="alert" size={18} /> {error}
               </p>
             )}
-            <Button type="submit" size="lg" fullWidth>Registrarse</Button>
+
+            <div className="auth-page__reveal" style={{ '--reveal-delay': '410ms' }}>
+              <Button type="submit" size="lg" fullWidth className="auth-page__submit">
+                <span>Registrarse</span>
+                <Icon name="arrowRight" size={18} className="auth-page__submit-arrow" />
+              </Button>
+            </div>
           </form>
 
-          <div className="auth-page__notice">
-            <Badge tone="example" icon="alert">Datos de ejemplo</Badge>
+          <div className="auth-page__notice auth-page__reveal" style={{ '--reveal-delay': '480ms' }}>
+            <p className="auth-page__notice-chip">
+              <Icon name="alert" size={16} />
+              <span>Datos de ejemplo</span>
+            </p>
             <p>Este prototipo usa usuarios ficticios. No ingreses datos reales de pacientes.</p>
           </div>
 
-          <div className="auth-page__links">
+          <div className="auth-page__links auth-page__reveal" style={{ '--reveal-delay': '540ms' }}>
             <p>
               ¿Ya tienes una cuenta?{' '}
-              <Link to="/login">Inicia sesión</Link>
+              <Link className="auth-page__link" to="/login">
+                <span>Inicia sesión</span>
+              </Link>
             </p>
           </div>
         </Card>
