@@ -383,34 +383,66 @@ function PatientDashboard() {
 
         {activeTab === 'request' && (
           <div className="dashboard-page__tab-panel">
-            <Card>
-              <div className="dashboard-page__panel-head">
-                <div>
-                  <span className="dashboard-page__eyebrow">Nueva solicitud</span>
-                  <h2>Solicitar cita</h2>
-                  <p>Cu├®ntanos brevemente c├│mo te sientes o el motivo de la consulta.</p>
-                </div>
-                <Badge tone="info" icon="lock">R├ípido y seguro</Badge>
+            <div className="dashboard-page__panel-head">
+              <div>
+                <span className="dashboard-page__eyebrow">Nueva solicitud</span>
+                <h2>Solicitar cita</h2>
+                <p>Cuéntanos brevemente cómo te sientes o el motivo de la consulta.</p>
               </div>
-              <form className="dashboard-page__form" onSubmit={handleSubmit}>
-                <Field
-                  label="Motivo de la consulta"
-                  hint="Este prototipo no env├¡a informaci├│n a un servidor."
-                  required
-                >
-                  <textarea
-                    value={reason}
-                    onChange={(event) => setReason(event.target.value)}
-                    placeholder="Ej: Hola doctora, me gustar├¡a agendar para..."
-                    rows="6"
+              <Badge tone="info" icon="lock">Rápido y seguro</Badge>
+            </div>
+
+            <div className="dashboard-page__request-layout">
+              <Card className="dashboard-page__request-card">
+                <form className="dashboard-page__form" onSubmit={handleSubmit}>
+                  <Field
+                    label="Motivo de la consulta"
+                    hint="Este prototipo no envía información a un servidor."
                     required
-                  />
-                </Field>
-                <Button type="submit" fullWidth>
-                  <Icon name="calendarCheck" size={18} /> Enviar solicitud
-                </Button>
-              </form>
-            </Card>
+                  >
+                    <textarea
+                      value={reason}
+                      onChange={(event) => setReason(event.target.value)}
+                      placeholder="Ej: Hola doctora, me gustaría agendar para..."
+                      rows="6"
+                      required
+                    />
+                  </Field>
+                  <Button type="submit" fullWidth>
+                    <Icon name="calendarCheck" size={18} /> Enviar solicitud
+                  </Button>
+                </form>
+              </Card>
+
+              <Card tone="soft" className="dashboard-page__request-aside">
+                <span className="dashboard-page__aside-icon">
+                  <Icon name="sparkles" size={20} />
+                </span>
+                <h3>¿Qué sigue después?</h3>
+                <p>
+                  Cuando envíes tu solicitud, la psicóloga revisará tu mensaje y te confirmará la fecha y el horario disponibles.
+                </p>
+                <ul className="dashboard-page__aside-list">
+                  <li><Icon name="checkCircle" size={16} /> Recibirás la confirmación en este mismo espacio.</li>
+                  <li><Icon name="clock" size={16} /> La fecha queda como “Por confirmar” hasta ese momento.</li>
+                  <li><Icon name="shield" size={16} /> Comparte solo la información que te sientas cómodo contando.</li>
+                </ul>
+              </Card>
+            </div>
+
+            {requestNotice && (
+              <div className="dashboard-page__notice" role="status" aria-live="polite">
+                <div className="dashboard-page__notice-body">
+                  <span className="dashboard-page__notice-icon" aria-hidden="true">
+                    <Icon name="checkCircle" size={20} />
+                  </span>
+                  <p>{requestNotice}</p>
+                </div>
+                <button type="button" className="dashboard-page__notice-close" onClick={dismissNotice} aria-label="Cerrar mensaje">
+                  <Icon name="x" size={18} />
+                </button>
+              </div>
+            )}
           </div>
         )}
 

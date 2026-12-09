@@ -1045,10 +1045,50 @@ svg {
   font-weight: var(--weight-bold);
 }
 
+/* Solicitar cita */
+.dashboard-page--patient .dashboard-page__request-layout { display: grid; gap: var(--space-5); align-items: start; }
+.dashboard-page--patient .dashboard-page__request-card,
+.dashboard-page--patient .dashboard-page__request-aside { box-shadow: none; }
+.dashboard-page--patient .dashboard-page__request-aside { display: grid; gap: var(--space-3); align-content: start; }
+.dashboard-page--patient .dashboard-page__aside-icon {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: rgba(151, 193, 221, 0.2); color: var(--color-steel);
+}
+.dashboard-page--patient .dashboard-page__request-aside h3 { margin: 0; font-size: var(--text-xl); }
+.dashboard-page--patient .dashboard-page__request-aside p { margin: 0; }
+.dashboard-page--patient .dashboard-page__aside-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.dashboard-page--patient .dashboard-page__aside-list li { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
+.dashboard-page--patient .dashboard-page__aside-list svg { flex: none; margin-top: 2px; color: var(--color-steel); }
+.dashboard-page--patient .dashboard-page__form textarea {
+  width: 100%; min-height: 160px; padding: 14px 16px; border: 1px solid #cfdbe5; border-radius: 16px;
+  background: #fbfcfd; color: var(--color-text); font-size: 1rem; line-height: 1.6; resize: vertical;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.dashboard-page--patient .dashboard-page__form textarea::placeholder { color: #7a8891; }
+.dashboard-page--patient .dashboard-page__form textarea:hover { border-color: var(--color-sky); background: var(--color-surface); }
+.dashboard-page--patient .dashboard-page__form textarea:focus { outline: none; border-color: var(--color-sky); background: var(--color-surface); box-shadow: 0 0 0 4px rgba(151, 193, 221, 0.22); }
+.dashboard-page--patient .dashboard-page__notice {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-4); border: 1px solid rgba(31, 122, 90, 0.18); border-radius: var(--radius-md);
+  background: var(--color-success-soft); color: #1a5c47;
+}
+.dashboard-page--patient .dashboard-page__notice-body { display: flex; align-items: flex-start; gap: var(--space-3); }
+.dashboard-page--patient .dashboard-page__notice-icon { display: inline-grid; place-items: center; flex: none; color: var(--color-success); }
+.dashboard-page--patient .dashboard-page__notice p { margin: 0; color: #1a5c47; font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.dashboard-page--patient .dashboard-page__notice-close {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0;
+  border: 0; border-radius: 12px; background: transparent; color: #1a5c47; flex: none;
+}
+.dashboard-page--patient .dashboard-page__notice-close:hover { background: rgba(31, 122, 90, 0.08); }
+
 @media (min-width: 700px) {
   .dashboard-page--patient .dashboard-page__hero--welcome {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
+  }
+  .dashboard-page--patient .dashboard-page__request-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   }
 }
 
