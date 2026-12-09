@@ -522,15 +522,26 @@ function PatientDashboard() {
         {activeTab === 'meet' && (
           <div className="dashboard-page__tab-panel">
             <Card tone="navy" className="dashboard-page__soon-panel">
-              <span className="dashboard-page__soon-icon"><Icon name="video" size={32} /></span>
-              <h2>Consultorio virtual</h2>
-              <p>Prep├írate para tu pr├│xima sesi├│n online con toda la informaci├│n importante.</p>
-              <Badge tone="example">Pr├│ximamente</Badge>
-              <Button variant="secondary" disabled>Unirse a la videollamada</Button>
+              <div className="dashboard-page__soon-copy">
+                <span className="dashboard-page__soon-icon"><Icon name="video" size={28} /></span>
+                <span className="dashboard-page__eyebrow dashboard-page__eyebrow--light">Espacio de atención</span>
+                <h2>Consultorio virtual</h2>
+                <p>Prepárate para tu próxima sesión online con toda la información importante.</p>
+                <div className="dashboard-page__soon-meta">
+                  <Badge tone="example">Próximamente</Badge>
+                </div>
+                <Button variant="secondary" className="dashboard-page__soon-cta" disabled>
+                  Unirse a la videollamada
+                </Button>
+              </div>
+              <div className="dashboard-page__soon-visual ambient-depth-slot" aria-hidden="true">
+                <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
+                  <AmbientDepth variant="patient" />
+                </Suspense>
+              </div>
             </Card>
           </div>
         )}
-
       </main>
 
       <footer className="dashboard-page__footer">
