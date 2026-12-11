@@ -451,10 +451,9 @@ function PatientDashboard() {
             <div className="dashboard-page__panel-head">
               <div>
                 <span className="dashboard-page__eyebrow">Seguimiento</span>
-                <h2>Mis citas</h2>
-                <p>Revisa tu historial y el estado de cada sesión.</p>
+                <h2 className="dashboard-page__section-title">Mis citas</h2>
+                <p className="dashboard-page__section-note">Revisa tu historial y el estado de cada sesión. Datos de ejemplo.</p>
               </div>
-              <Badge tone="example">{appointments.length} registros ficticios</Badge>
             </div>
 
             <section className="dashboard-page__timeline-group" aria-labelledby="citas-proximas">
@@ -474,7 +473,7 @@ function PatientDashboard() {
                       <article className="ui-card ui-card--soft dashboard-page__appointment">
                         <div className="dashboard-page__appointment-head">
                           <div>
-                            <span className="dashboard-page__appointment-date">{app.date}</span>
+                            <p className="dashboard-page__appointment-date">{app.date}</p>
                             <AppointmentMeta appointment={app} />
                           </div>
                           <Badge tone={statusTone(app.status)} icon={statusIcon(app.status)}>{app.status}</Badge>
@@ -504,7 +503,7 @@ function PatientDashboard() {
                       <article className="ui-card ui-card--soft dashboard-page__appointment">
                         <div className="dashboard-page__appointment-head">
                           <div>
-                            <span className="dashboard-page__appointment-date">{app.date}</span>
+                            <p className="dashboard-page__appointment-date">{app.date}</p>
                             <AppointmentMeta appointment={app} />
                           </div>
                           <Badge tone={statusTone(app.status)} icon={statusIcon(app.status)}>{app.status}</Badge>
