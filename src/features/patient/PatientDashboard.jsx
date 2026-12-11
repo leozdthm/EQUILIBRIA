@@ -20,23 +20,20 @@ const QUICK_ACTIONS = [
   {
     id: 'breath',
     title: 'Respira',
-    detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estrés.',
+    detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estr?s.',
     icon: 'heartPulse',
-    tag: 'Práctica breve',
   },
   {
     id: 'journal',
     title: 'Registro diario',
-    detail: 'Escribe cómo te sientes hoy para darle seguimiento a tu estado.',
+    detail: 'Escribe c?mo te sientes hoy para darle seguimiento a tu estado.',
     icon: 'file',
-    tag: 'Consejo',
   },
   {
     id: 'tip',
-    title: 'Consejo del día',
-    detail: 'Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.',
+    title: 'Consejo del d?a',
+    detail: 'Mant?n tus sesiones regulares y comparte tus avances con tu psic?loga.',
     icon: 'sparkles',
-    tag: 'Consejo',
   },
 ];
 
@@ -65,7 +62,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(3, 10, 0),
       sortAt: 3,
       status: 'Confirmada',
-      notes: 'Sesión regular de seguimiento',
+      notes: 'Sesi?n regular de seguimiento',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -74,7 +71,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(10, 16, 0),
       sortAt: 10,
       status: 'Pendiente',
-      notes: 'Revisión mensual y evaluación de progreso',
+      notes: 'Revisi?n mensual y evaluaci?n de progreso',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -101,7 +98,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(-20, 10, 0),
       sortAt: -20,
       status: 'Completada',
-      notes: 'Primera consulta - evaluación inicial',
+      notes: 'Primera consulta - evaluaci?n inicial',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -150,13 +147,13 @@ function ProgressRing({ value }) {
 
 function AppointmentMeta({ appointment }) {
   if (!appointment.psychologist && !appointment.type) {
-    return <span className="dashboard-page__appointment-meta">Pendiente de asignación</span>;
+    return <span className="dashboard-page__appointment-meta">Pendiente de asignaci?n</span>;
   }
 
   return (
     <span className="dashboard-page__appointment-meta">
       {appointment.psychologist || 'Profesional por confirmar'}
-      {appointment.type ? ` · ${appointment.type}` : ''}
+      {appointment.type ? ` ? ${appointment.type}` : ''}
     </span>
   );
 }
@@ -197,7 +194,7 @@ function PatientDashboard() {
 
     setAppointments((current) => [newAppointment, ...current]);
     setReason('');
-    setRequestNotice('Tu solicitud ha sido enviada. La psicóloga confirmará la fecha pronto.');
+    setRequestNotice('Tu solicitud ha sido enviada. La psic?loga confirmar? la fecha pronto.');
     if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
     noticeTimerRef.current = window.setTimeout(() => {
       setRequestNotice('');
@@ -218,15 +215,15 @@ function PatientDashboard() {
   const stats = [
     {
       id: 'next',
-      label: 'Próxima sesión',
+      label: 'Pr?xima sesi?n',
       value: nextSession ? nextSession.date : 'Por confirmar',
-      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisión' : 'Con profesional de ejemplo',
+      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisi?n' : 'Con profesional de ejemplo',
       icon: 'calendarCheck',
       featured: true,
     },
-    { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
-    { id: 'progress', label: 'Progreso', value: '78%', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
-    { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
+    { id: 'status', label: 'Estado', value: 'Activo', detail: '?ltima sesi?n completada con ?xito', icon: 'checkCircle' },
+    { id: 'progress', label: 'Progreso', value: 'En seguimiento', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
+    { id: 'motivation', label: 'Motivaci?n', value: 'Fant?stico', detail: 'Revisa tus pr?cticas recomendadas', icon: 'sparkles' },
   ];
 
   return (
@@ -235,7 +232,7 @@ function PatientDashboard() {
         <button
           type="button"
           className="dashboard-page__scrim"
-          aria-label="Cerrar menú del panel"
+          aria-label="Cerrar men? del panel"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -253,7 +250,7 @@ function PatientDashboard() {
             variant="ghost"
             size="sm"
             className="dashboard-page__sidebar-close"
-            aria-label="Cerrar menú del panel"
+            aria-label="Cerrar men? del panel"
             onClick={() => setIsSidebarOpen(false)}
           >
             <Icon name="x" size={18} />
@@ -273,14 +270,14 @@ function PatientDashboard() {
               }}
             >
               <Icon name={tab.icon} size={18} />
-              <span>{tab.label}</span>
-              {tab.id === 'meet' && <Badge tone="example">Próximamente</Badge>}
+              <span className="dashboard-page__nav-label">{tab.label}</span>
+              {tab.id === 'meet' && <Badge tone="example" className="dashboard-page__nav-badge">Pr?ximamente</Badge>}
             </button>
           ))}
         </nav>
 
         <Button variant="secondary" className="dashboard-page__logout" onClick={logout}>
-          <Icon name="logout" size={18} /> Cerrar sesión
+          <Icon name="logout" size={18} /> Cerrar sesi?n
         </Button>
       </aside>
 
@@ -290,7 +287,7 @@ function PatientDashboard() {
             variant="secondary"
             size="sm"
             className="dashboard-page__menu"
-            aria-label="Abrir menú del panel"
+            aria-label="Abrir men? del panel"
             aria-expanded={isSidebarOpen}
             aria-controls="menu-paciente"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -302,7 +299,7 @@ function PatientDashboard() {
         <div className="dashboard-page__user">
           <span className="dashboard-page__user-email">{user?.email?.split('@')[0]}</span>
           <span className="dashboard-page__user-state">
-            <span className="dashboard-page__dot" aria-hidden="true" /> En línea
+            <span className="dashboard-page__dot" aria-hidden="true" /> En l?nea
           </span>
           <span className="dashboard-page__avatar" aria-hidden="true">
             <Icon name="user" size={18} />
@@ -331,12 +328,15 @@ function PatientDashboard() {
               </div>
             </Card>
 
-            <div className="dashboard-page__example">
-              <Badge tone="example" icon="alert">Datos ficticios</Badge>
-              <p>Los valores de este resumen son de ejemplo y no corresponden a información real.</p>
+            <div className="dashboard-page__section-head dashboard-page__section-head--compact">
+              <div>
+                <span className="dashboard-page__eyebrow">Resumen</span>
+                <h2 className="dashboard-page__section-title">Tu avance y próximas acciones</h2>
+                <p className="dashboard-page__section-note">Datos de ejemplo, no corresponden a información real.</p>
+              </div>
             </div>
 
-            <div className="dashboard-page__grid">
+            <div className="dashboard-page__grid dashboard-page__grid--stats">
               {stats.map((stat) => (
                 <article
                   key={stat.id}
@@ -346,11 +346,10 @@ function PatientDashboard() {
                     <span className="dashboard-page__stat-icon">
                       <Icon name={stat.icon} size={18} />
                     </span>
-                    {stat.featured && <span className="dashboard-page__stat-pill">Destacada</span>}
+                    <span className="dashboard-page__stat-label">{stat.label}</span>
                   </div>
-                  <span className="dashboard-page__stat-label">{stat.label}</span>
-                  <strong className="dashboard-page__stat-value">{stat.value}</strong>
-                  <p>{stat.detail}</p>
+                  <p className="dashboard-page__stat-value">{stat.value}</p>
+                  <p className="dashboard-page__stat-detail">{stat.detail}</p>
                   {typeof stat.progress === 'number' && <ProgressRing value={stat.progress} />}
                 </article>
               ))}
@@ -359,9 +358,9 @@ function PatientDashboard() {
             <div className="dashboard-page__section-head">
               <div>
                 <span className="dashboard-page__eyebrow">Para tu bienestar</span>
-                <h2 className="dashboard-page__subheading">Consejos y prácticas</h2>
+                <h2 className="dashboard-page__section-title">Consejos y prácticas</h2>
+                <p className="dashboard-page__section-note">Sugerencias informativas para acompañar tu proceso.</p>
               </div>
-              <p className="dashboard-page__section-note">Sugerencias informativas, sin acciones automáticas.</p>
             </div>
 
             <div className="dashboard-page__grid dashboard-page__grid--tips">
@@ -371,7 +370,6 @@ function PatientDashboard() {
                     <span className="dashboard-page__stat-icon">
                       <Icon name={action.icon} size={18} />
                     </span>
-                    <span className="dashboard-page__tip-tag">{action.tag}</span>
                   </div>
                   <h3>{action.title}</h3>
                   <p>{action.detail}</p>
