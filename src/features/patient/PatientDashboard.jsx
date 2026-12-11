@@ -524,8 +524,8 @@ function PatientDashboard() {
               <div className="dashboard-page__soon-copy">
                 <span className="dashboard-page__soon-icon"><Icon name="video" size={28} /></span>
                 <span className="dashboard-page__eyebrow dashboard-page__eyebrow--light">Espacio de atención</span>
-                <h2>Consultorio virtual</h2>
-                <p>Prepárate para tu próxima sesión online con toda la información importante.</p>
+                <h2 className="dashboard-page__section-title dashboard-page__section-title--light">Consultorio virtual</h2>
+                <p>Prepárate para tu próxima sesión en línea. La videollamada estará disponible próximamente.</p>
                 <div className="dashboard-page__soon-meta">
                   <Badge tone="example">Próximamente</Badge>
                 </div>
