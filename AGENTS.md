@@ -68,10 +68,11 @@ EquilibrIA es una plataforma híbrida (digital y presencial) de atención psicol
 ## Límites
 - ✅ Siempre: leer `MEMORY/` antes de actuar, usar datos ficticios, actualizar `progress.md`, ejecutar `npm run lint` y `npm run build` antes de dar algo por terminado.
 - ⚠️ Pregunta antes: dependencias nuevas, archivos o carpetas nuevos, mover o renombrar archivos, cambios en las tablas o el formato de datos de Supabase, cambios en rutas o roles, cualquier flujo que guarde datos de pacientes, y cualquier función de videollamada o de IA que procese datos de pacientes.
-- 🚫 Nunca: subir claves, tokens, contraseñas o archivos `.env`; usar datos reales de pacientes; usar la clave de servicio de Supabase en el navegador; enviar datos de pacientes a servicios externos de IA o video sin una decisión registrada; crear una segunda carpeta `MEMORY`; borrar archivos de `MEMORY/`; hacer `git push --force` ni tocar la carpeta `.git`.
+- 🚫 Nunca: subir claves, tokens, contraseñas o archivos `.env`; usar datos reales de pacientes; usar la clave de servicio de Supabase en el navegador; enviar datos de pacientes a servicios externos de IA o video sin una decisión registrada; crear una segunda carpeta `MEMORY`; borrar archivos de `MEMORY/`; hacer `git push --force` ni tocar la carpeta `.git`; escribir archivos con redirecciones de PowerShell (`>`, `Out-File`, `Set-Content`) o con herramientas que no garanticen UTF-8 sin BOM; verifica la codificación de cada archivo que modifiques.
 
 ## Verificación
 - Corre `npm run lint` y `npm run build` sin errores.
+- Antes de cerrar una tarea, corre `git grep -nE "[A-Za-zñ]\?[a-zñ]" -- src MEMORY AGENTS.md` y confirma que no devuelve nada (acentos perdidos).
 - Abre `npm run dev` y recorre a mano lo que tocaste: inicio, login, registro y el panel del rol afectado.
 - No existen pruebas automáticas todavía; cuando se cree el harness, correrlo también será obligatorio.
 - Registra el resultado en `MEMORY/progress.md`.
