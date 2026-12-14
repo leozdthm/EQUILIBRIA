@@ -20,19 +20,19 @@ const QUICK_ACTIONS = [
   {
     id: 'breath',
     title: 'Respira',
-    detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estr?s.',
+    detail: 'Ejercicio de 2 minutos para calmar la mente y bajar el estrés.',
     icon: 'heartPulse',
   },
   {
     id: 'journal',
     title: 'Registro diario',
-    detail: 'Escribe c?mo te sientes hoy para darle seguimiento a tu estado.',
+    detail: 'Escribe cómo te sientes hoy para darle seguimiento a tu estado.',
     icon: 'file',
   },
   {
     id: 'tip',
-    title: 'Consejo del d?a',
-    detail: 'Mant?n tus sesiones regulares y comparte tus avances con tu psic?loga.',
+    title: 'Consejo del día',
+    detail: 'Mantén tus sesiones regulares y comparte tus avances con tu psicóloga.',
     icon: 'sparkles',
   },
 ];
@@ -62,7 +62,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(3, 10, 0),
       sortAt: 3,
       status: 'Confirmada',
-      notes: 'Sesi?n regular de seguimiento',
+      notes: 'Sesión regular de seguimiento',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -71,7 +71,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(10, 16, 0),
       sortAt: 10,
       status: 'Pendiente',
-      notes: 'Revisi?n mensual y evaluaci?n de progreso',
+      notes: 'Revisión mensual y evaluación de progreso',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -98,7 +98,7 @@ function buildInitialAppointments() {
       date: relativeAppointmentDate(-20, 10, 0),
       sortAt: -20,
       status: 'Completada',
-      notes: 'Primera consulta - evaluaci?n inicial',
+      notes: 'Primera consulta - evaluación inicial',
       psychologist: 'Profesional de ejemplo',
       type: 'Virtual',
     },
@@ -147,13 +147,13 @@ function ProgressRing({ value }) {
 
 function AppointmentMeta({ appointment }) {
   if (!appointment.psychologist && !appointment.type) {
-    return <span className="dashboard-page__appointment-meta">Pendiente de asignaci?n</span>;
+    return <span className="dashboard-page__appointment-meta">Pendiente de asignación</span>;
   }
 
   return (
     <span className="dashboard-page__appointment-meta">
       {appointment.psychologist || 'Profesional por confirmar'}
-      {appointment.type ? ` ? ${appointment.type}` : ''}
+      {appointment.type ? ` · ${appointment.type}` : ''}
     </span>
   );
 }
@@ -194,7 +194,7 @@ function PatientDashboard() {
 
     setAppointments((current) => [newAppointment, ...current]);
     setReason('');
-    setRequestNotice('Tu solicitud ha sido enviada. La psic?loga confirmar? la fecha pronto.');
+    setRequestNotice('Tu solicitud ha sido enviada. La psicóloga confirmará la fecha pronto.');
     if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
     noticeTimerRef.current = window.setTimeout(() => {
       setRequestNotice('');
@@ -215,15 +215,15 @@ function PatientDashboard() {
   const stats = [
     {
       id: 'next',
-      label: 'Pr?xima sesi?n',
+      label: 'Próxima sesión',
       value: nextSession ? nextSession.date : 'Por confirmar',
-      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisi?n' : 'Con profesional de ejemplo',
+      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisión' : 'Con profesional de ejemplo',
       icon: 'calendarCheck',
       featured: true,
     },
-    { id: 'status', label: 'Estado', value: 'Activo', detail: '?ltima sesi?n completada con ?xito', icon: 'checkCircle' },
+    { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
     { id: 'progress', label: 'Progreso', value: 'En seguimiento', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
-    { id: 'motivation', label: 'Motivaci?n', value: 'Fant?stico', detail: 'Revisa tus pr?cticas recomendadas', icon: 'sparkles' },
+    { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
   ];
 
   return (
@@ -232,7 +232,7 @@ function PatientDashboard() {
         <button
           type="button"
           className="dashboard-page__scrim"
-          aria-label="Cerrar men? del panel"
+          aria-label="Cerrar menú del panel"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -250,7 +250,7 @@ function PatientDashboard() {
             variant="ghost"
             size="sm"
             className="dashboard-page__sidebar-close"
-            aria-label="Cerrar men? del panel"
+            aria-label="Cerrar menú del panel"
             onClick={() => setIsSidebarOpen(false)}
           >
             <Icon name="x" size={18} />
@@ -271,13 +271,13 @@ function PatientDashboard() {
             >
               <Icon name={tab.icon} size={18} />
               <span className="dashboard-page__nav-label">{tab.label}</span>
-              {tab.id === 'meet' && <Badge tone="example" className="dashboard-page__nav-badge">Pr?ximamente</Badge>}
+              {tab.id === 'meet' && <Badge tone="example" className="dashboard-page__nav-badge">Próximamente</Badge>}
             </button>
           ))}
         </nav>
 
         <Button variant="secondary" className="dashboard-page__logout" onClick={logout}>
-          <Icon name="logout" size={18} /> Cerrar sesi?n
+          <Icon name="logout" size={18} /> Cerrar sesión
         </Button>
       </aside>
 
@@ -287,7 +287,7 @@ function PatientDashboard() {
             variant="secondary"
             size="sm"
             className="dashboard-page__menu"
-            aria-label="Abrir men? del panel"
+            aria-label="Abrir menú del panel"
             aria-expanded={isSidebarOpen}
             aria-controls="menu-paciente"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -299,7 +299,7 @@ function PatientDashboard() {
         <div className="dashboard-page__user">
           <span className="dashboard-page__user-email">{user?.email?.split('@')[0]}</span>
           <span className="dashboard-page__user-state">
-            <span className="dashboard-page__dot" aria-hidden="true" /> En l?nea
+            <span className="dashboard-page__dot" aria-hidden="true" /> En línea
           </span>
           <span className="dashboard-page__avatar" aria-hidden="true">
             <Icon name="user" size={18} />
