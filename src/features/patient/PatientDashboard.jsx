@@ -372,15 +372,13 @@ function PatientDashboard() {
               </div>
             </div>
 
-            <div className="dashboard-page__grid dashboard-page__grid--tips">
+            <div className="dashboard-page__grid dashboard-page__grid--trio">
               {QUICK_ACTIONS.map((action) => (
                 <article key={action.id} className="ui-card ui-card--soft dashboard-page__quick dashboard-page__quick--tip">
-                  <div className="dashboard-page__quick-top">
-                    <span className="dashboard-page__stat-icon">
-                      <Icon name={action.icon} size={18} />
-                    </span>
+                  <div className="dashboard-page__quick-head">
+                    <span className="dashboard-page__stat-icon"><Icon name={action.icon} size={20} /></span>
+                    <h3>{action.title}</h3>
                   </div>
-                  <h3>{action.title}</h3>
                   <p>{action.detail}</p>
                 </article>
               ))}
