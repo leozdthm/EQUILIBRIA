@@ -1358,7 +1358,25 @@ svg {
 }
 
 @media (max-width: 699px) {
-  .dashboard-page--patient .dashboard-page__hero-copy h1,
+  .dashboard-page--patient .dashboard-page__grid--trio > .dashboard-page__stat {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .dashboard-page--patient .dashboard-page__stat-visual,
+  .dashboard-page--patient .dashboard-page__progress,
+  .dashboard-page--patient .dashboard-page__progress-ring {
+    width: 56px;
+    height: 56px;
+  }
+  .dashboard-page--patient .dashboard-page__stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .dashboard-page--patient .dashboard-page__grid--trio > .dashboard-page__quick--tip {
+    padding: 16px;
+  }
   .dashboard-page--patient .dashboard-page__soon-copy h2 { max-width: none; }
   .dashboard-page--patient .dashboard-page__soon-cta.ui-button { width: 100%; }
 }
