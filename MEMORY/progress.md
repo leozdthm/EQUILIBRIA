@@ -167,3 +167,9 @@
 - Solicitar cita: formulario/lateral con lign-items: stretch (misma altura) y aviso de confirmación ajustado a contenido (it-content), texto de seguimiento sin prometer función inexistente.
 - Lint OK. Build OK (2206 módulos). Antes build (post-ronda anterior): JS 301,92 kB / 92,96 kB gzip, CSS 57,34 kB / 12,40 kB gzip. Después: JS 302,31 kB / 93,05 kB gzip, CSS 70,08 kB / 13,60 kB gzip.
 - Verificación CDP 1440/768/390: sin overflow horizontal en las 4 ventanas. Tablet 768: métricas 2x2, consejos 3 columnas (sin huérfanas). Menú “Próximamente” en misma fila alineado a la derecha. Foco visible/objetivos >=44px conservados.
+
+## Correccion de CSS duplicado del panel del paciente (2026-12-13)
+- Se elimino un segundo bloque duplicado de estilos .dashboard-page--patient en src/index.css que se pisaba con el bloque principal. Efecto del bug: en tablet (700-899 px) el hero, "Solicitar cita" y "Sala virtual" volvian a una columna y los consejos quedaban en 3 columnas de ~103 px en movil (390 px).
+- Se corrigio la regla base de .dashboard-page__grid--tips a 1 columna en movil (span 12) y 3 columnas desde 700 px (span 4, >=200 px por tarjeta). Se restauro el @media (min-width: 900px) que quedo incompleto al limpiar el bloque.
+- Verificacion en vivo (Vite + CDP, datos ficticios): 1440/768/390 sin overflow horizontal; metricas 4 en fila (1440) y 2x2 (768); consejos 3 en fila (1440/768) y 1 columna (390); formulario/aside misma altura; aviso de confirmacion ajustado al contenido.
+- npm run lint: OK. npm run build: OK (2206 modulos). CSS del build paso de 70,07 kB / 13,60 kB gzip a 61,49 kB / 13,04 kB gzip por el bloque duplicado eliminado; JS se mantuvo en 302,31 kB / 93,05 kB gzip.
