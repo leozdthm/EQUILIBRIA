@@ -1157,6 +1157,8 @@ svg {
   width: 44px;
   height: 44px;
   border-radius: 12px;
+  background: rgba(151, 193, 221, 0.2);
+  color: var(--color-steel);
 }
 .dashboard-page--patient .dashboard-page__stat-label {
   grid-row: 1;
