@@ -931,7 +931,8 @@ svg {
 .dashboard-page--patient .dashboard-page__main {
   width: min(100%, 1120px);
   margin-inline: auto;
-  gap: 40px;
+  padding-bottom: 48px;
+  gap: 32px;
 }
 
 .dashboard-page--patient .dashboard-page__tab-panel {
