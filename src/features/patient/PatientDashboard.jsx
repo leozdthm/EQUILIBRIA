@@ -339,12 +339,12 @@ function PatientDashboard() {
               </aside>
             </Card>
 
-            <div className="dashboard-page__section-head dashboard-page__section-head--compact">
-              <div>
-                <span className="dashboard-page__eyebrow">Resumen</span>
-                <h2 className="dashboard-page__section-title">Tu avance y próximas acciones</h2>
-                <p className="dashboard-page__section-note">Datos de ejemplo, no corresponden a información real.</p>
+            <div className="dashboard-page__section-head">
+              <div className="dashboard-page__section-heading">
+                <span className="dashboard-page__section-icon" aria-hidden="true"><Icon name="dashboard" size={20} /></span>
+                <h2 className="dashboard-page__section-title">Tu resumen</h2>
               </div>
+              <Badge tone="example" className="dashboard-page__example-pill">Datos de ejemplo</Badge>
             </div>
 
             <div className="dashboard-page__grid dashboard-page__grid--trio">
@@ -365,10 +365,9 @@ function PatientDashboard() {
             </div>
 
             <div className="dashboard-page__section-head">
-              <div>
-                <span className="dashboard-page__eyebrow">Para tu bienestar</span>
+              <div className="dashboard-page__section-heading">
+                <span className="dashboard-page__section-icon" aria-hidden="true"><Icon name="sparkles" size={20} /></span>
                 <h2 className="dashboard-page__section-title">Consejos y prácticas</h2>
-                <p className="dashboard-page__section-note">Sugerencias informativas para acompañar tu proceso.</p>
               </div>
             </div>
 

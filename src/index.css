@@ -992,12 +992,34 @@ svg {
 }
 .dashboard-page--patient .dashboard-page__section-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   flex-wrap: wrap;
 }
-.dashboard-page--patient .dashboard-page__section-head--compact { margin-top: 0; }
+.dashboard-page--patient .dashboard-page__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dashboard-page--patient .dashboard-page__section-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(151, 193, 221, 0.18);
+  color: var(--color-steel);
+}
+.dashboard-page--patient .dashboard-page__example-pill { flex: none; }
+.dashboard-page--patient .dashboard-page__example-pill,
+.dashboard-page--patient .dashboard-page__next-session .ui-badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
 
 /* Visual ambiental de la barra: solo panel paciente, fuera de la zona de datos. */
 .dashboard-page--patient .dashboard-page__ambient-card {
