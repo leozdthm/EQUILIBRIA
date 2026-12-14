@@ -212,15 +212,8 @@ function PatientDashboard() {
     .sort((a, b) => (b.sortAt ?? -99) - (a.sortAt ?? -99));
 
   const nextSession = upcomingAppointments[0];
+  const [nextSessionDate, nextSessionTime] = (nextSession?.date ?? 'Por confirmar').split(/,(?=[^,]*$)/);
   const stats = [
-    {
-      id: 'next',
-      label: 'Próxima sesión',
-      value: nextSession ? nextSession.date : 'Por confirmar',
-      detail: nextSession?.status === 'Solicitada' ? 'Solicitud en revisión' : 'Con profesional de ejemplo',
-      icon: 'calendarCheck',
-      featured: true,
-    },
     { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
     { id: 'progress', label: 'Progreso', value: 'En seguimiento', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
     { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
@@ -312,7 +305,6 @@ function PatientDashboard() {
           <div className="dashboard-page__tab-panel">
             <Card tone="navy" className="dashboard-page__hero dashboard-page__hero--welcome">
               <div className="dashboard-page__hero-copy">
-                <span className="dashboard-page__eyebrow dashboard-page__eyebrow--light">Panel paciente</span>
                 <h1>Bienvenido, Paciente de ejemplo</h1>
                 <p>Tu espacio para gestionar citas, sentirte acompañado y ver tu progreso en salud mental.</p>
                 <div className="dashboard-page__hero-actions">
@@ -321,11 +313,28 @@ function PatientDashboard() {
                   </Button>
                 </div>
               </div>
-              <div className="dashboard-page__hero-visual ambient-depth-slot dashboard-page__visual-slot--hero" aria-hidden="true">
-                <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
-                  <AmbientDepth variant="patient" />
-                </Suspense>
-              </div>
+              <aside className="dashboard-page__next-session" aria-label="Próxima sesión">
+                <p className="dashboard-page__next-label">Próxima sesión</p>
+                <ul className="dashboard-page__next-list">
+                  <li>
+                    <Icon name="calendar" size={16} />
+                    <span>{nextSessionDate.trim()}</span>
+                  </li>
+                  {nextSessionTime?.trim() && (
+                    <li>
+                      <Icon name="clock" size={16} />
+                      <span>{nextSessionTime.trim()}</span>
+                    </li>
+                  )}
+                  <li>
+                    <Icon name="user" size={16} />
+                    <span>{nextSession?.psychologist || 'Profesional por confirmar'}</span>
+                  </li>
+                </ul>
+                <Badge tone={statusTone(nextSession?.status)} icon={statusIcon(nextSession?.status)}>
+                  {nextSession?.status || 'Por confirmar'}
+                </Badge>
+              </aside>
             </Card>
 
             <div className="dashboard-page__section-head dashboard-page__section-head--compact">
