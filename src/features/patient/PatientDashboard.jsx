@@ -269,6 +269,12 @@ function PatientDashboard() {
           ))}
         </nav>
 
+        <div className="dashboard-page__ambient-card ambient-depth-slot" aria-hidden="true">
+          <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
+            <AmbientDepth variant="patient" />
+          </Suspense>
+        </div>
+
         <Button variant="secondary" className="dashboard-page__logout" onClick={logout}>
           <Icon name="logout" size={18} /> Cerrar sesión
         </Button>
