@@ -936,7 +936,8 @@ svg {
 
 .dashboard-page--patient .dashboard-page__tab-panel {
   display: grid;
-  gap: 40px;
+  gap: 32px;
+  container-type: inline-size;
 }
 @media (prefers-reduced-motion: no-preference) {
   .dashboard-page--patient .dashboard-page__tab-panel {
@@ -1093,41 +1094,59 @@ svg {
 .dashboard-page--patient .dashboard-page__next-list span { overflow-wrap: anywhere; }
 .dashboard-page--patient .dashboard-page__next-session .ui-badge { justify-self: start; }
 
-/* Grids (12 columnas) */
+/* Rejilla unica: 3 columnas solo cuando cada tarjeta conserva 200 px utiles. */
 .dashboard-page--patient .dashboard-page__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: stretch;
 }
 .dashboard-page--patient .dashboard-page__grid > * { min-width: 0; }
-.dashboard-page--patient .dashboard-page__grid--stats > .dashboard-page__stat { grid-column: span 12; }
-.dashboard-page--patient .dashboard-page__grid--tips > .dashboard-page__quick { grid-column: span 12; }
-
-.dashboard-page--patient .dashboard-page__stat {
-  gap: 8px;
-  padding: 24px;
-  border-radius: 20px;
-  height: 100%;
+@container (min-width: 648px) {
+  .dashboard-page--patient .dashboard-page__grid--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.dashboard-page--patient .dashboard-page__stat-top {
-  display: flex;
+@container (min-width: 648px) and (max-width: 900px) {
+  .dashboard-page--patient .dashboard-page__stat-detail { min-height: 4.35em; }
+}
+
+/* Metricas: misma anatomia y altura, sin hueco inferior. */
+.dashboard-page--patient .dashboard-page__grid--trio > .dashboard-page__stat {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  align-content: stretch;
+  gap: 8px 16px;
+  padding: 20px 24px 16px;
+  border-radius: 20px;
+}
+.dashboard-page--patient .dashboard-page__stat-visual {
+  display: grid;
+  grid-row: 1;
+  grid-column: 1;
+  place-items: center;
+  width: 64px;
+  height: 64px;
 }
 .dashboard-page--patient .dashboard-page__stat-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
   width: 44px;
   height: 44px;
   border-radius: 12px;
 }
 .dashboard-page--patient .dashboard-page__stat-label {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
 }
 .dashboard-page--patient .dashboard-page__stat-value {
+  grid-row: 2;
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--color-navy);
   font-family: var(--font-display);
@@ -1138,38 +1157,29 @@ svg {
   overflow-wrap: anywhere;
 }
 .dashboard-page--patient .dashboard-page__stat-detail {
+  align-self: end;
+  grid-row: 3;
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 .dashboard-page--patient .dashboard-page__progress {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 16px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
 }
 .dashboard-page--patient .dashboard-page__progress-ring {
-  width: 84px;
-  height: 84px;
-  flex: none;
+  width: 64px;
+  height: 64px;
   transform: rotate(-90deg);
 }
 .dashboard-page--patient .dashboard-page__progress-track,
 .dashboard-page--patient .dashboard-page__progress-value { fill: none; stroke-width: 8; }
 .dashboard-page--patient .dashboard-page__progress-track { stroke: rgba(203, 217, 229, 0.75); }
 .dashboard-page--patient .dashboard-page__progress-value { stroke: var(--color-steel); stroke-linecap: round; }
-.dashboard-page--patient .dashboard-page__progress-label strong {
-  display: block;
-  margin: 0;
-  color: var(--color-navy);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.dashboard-page--patient .dashboard-page__progress-label span { color: var(--color-text-muted); font-size: 0.875rem; line-height: 1.4; }
 
 /* Consejos */
 .dashboard-page--patient .dashboard-page__quick--tip {

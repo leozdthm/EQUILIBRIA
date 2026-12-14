@@ -125,7 +125,7 @@ function ProgressRing({ value }) {
   const offset = circumference - (value / 100) * circumference;
 
   return (
-    <div className="dashboard-page__progress">
+    <span className="dashboard-page__progress">
       <svg className="dashboard-page__progress-ring" viewBox="0 0 84 84" aria-hidden="true" focusable="false">
         <circle className="dashboard-page__progress-track" cx="42" cy="42" r={radius} />
         <circle
@@ -137,11 +137,7 @@ function ProgressRing({ value }) {
           strokeDashoffset={offset}
         />
       </svg>
-      <div className="dashboard-page__progress-label">
-        <strong>{value}%</strong>
-        <span>de avance</span>
-      </div>
-    </div>
+    </span>
   );
 }
 
@@ -215,7 +211,7 @@ function PatientDashboard() {
   const [nextSessionDate, nextSessionTime] = (nextSession?.date ?? 'Por confirmar').split(/,(?=[^,]*$)/);
   const stats = [
     { id: 'status', label: 'Estado', value: 'Activo', detail: 'Última sesión completada con éxito', icon: 'checkCircle' },
-    { id: 'progress', label: 'Progreso', value: 'En seguimiento', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
+    { id: 'progress', label: 'Progreso', value: '78 %', detail: 'Mejorando semana a semana', icon: 'heartPulse', progress: 78 },
     { id: 'motivation', label: 'Motivación', value: 'Fantástico', detail: 'Revisa tus prácticas recomendadas', icon: 'sparkles' },
   ];
 
@@ -351,21 +347,19 @@ function PatientDashboard() {
               </div>
             </div>
 
-            <div className="dashboard-page__grid dashboard-page__grid--stats">
+            <div className="dashboard-page__grid dashboard-page__grid--trio">
               {stats.map((stat) => (
-                <article
-                  key={stat.id}
-                  className={`ui-card ui-card--soft dashboard-page__stat ${stat.featured ? 'dashboard-page__stat--featured' : ''}`}
-                >
-                  <div className="dashboard-page__stat-top">
-                    <span className="dashboard-page__stat-icon">
-                      <Icon name={stat.icon} size={18} />
-                    </span>
-                    <span className="dashboard-page__stat-label">{stat.label}</span>
-                  </div>
+                <article key={stat.id} className="ui-card ui-card--soft dashboard-page__stat">
+                  <span className="dashboard-page__stat-visual">
+                    {typeof stat.progress === 'number' ? (
+                      <ProgressRing value={stat.progress} />
+                    ) : (
+                      <span className="dashboard-page__stat-icon"><Icon name={stat.icon} size={20} /></span>
+                    )}
+                  </span>
+                  <p className="dashboard-page__stat-label">{stat.label}</p>
                   <p className="dashboard-page__stat-value">{stat.value}</p>
                   <p className="dashboard-page__stat-detail">{stat.detail}</p>
-                  {typeof stat.progress === 'number' && <ProgressRing value={stat.progress} />}
                 </article>
               ))}
             </div>
