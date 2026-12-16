@@ -349,7 +349,7 @@ function PatientDashboard() {
 
             <div className="dashboard-page__grid dashboard-page__grid--trio">
               {stats.map((stat) => (
-                <article key={stat.id} className="ui-card ui-card--soft dashboard-page__stat">
+                <article key={stat.id} className={`ui-card ui-card--soft dashboard-page__stat dashboard-page__stat--${stat.id}`}>
                   <span className="dashboard-page__stat-visual">
                     {typeof stat.progress === 'number' ? (
                       <ProgressRing value={stat.progress} />
