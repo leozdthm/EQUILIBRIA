@@ -105,13 +105,57 @@ body {
 .auth-page,
 .dashboard-page {
   --font-display: var(--font-display-ui);
+  /* Tokens por rol (claro) para auth y panel paciente. */
+  --surface-page: #f7f9fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #f7f9fb;
+  --text: #1c2529;
+  --text-muted: #52616b;
+  --border: #dde6ed;
+  --border-strong: #cbd9e5;
+  --accent: #365b72;
+  --accent-strong: #0e2432;
+  --accent-soft: #ddeffa;
+  --focus: #365b72;
+  --danger: #a83246;
+  --danger-soft: #fbe9ed;
+  --page-glow-rose: rgba(242, 201, 221, 0.6);
+  --page-glow-sky: rgba(151, 193, 221, 0.38);
+  --sidebar-bg-a: #ffffff;
+  --sidebar-bg-b: #fef1f8;
+  --sidebar-active-a: #fce4f0;
+  --sidebar-active-b: #ddeffa;
+  --sidebar-active-hover-a: #f9d9ea;
+  --sidebar-active-hover-b: #d3e8f6;
+  --sidebar-border: rgba(217, 203, 221, 0.45);
+  --hero-bg-a: #0e2432;
+  --hero-bg-b: #17315c;
+  --hero-text: #ffffff;
+  --hero-muted: #cbd9e5;
+  --hero-name-a: #ffb8dd;
+  --hero-name-b: #9cebff;
+  --hero-glow-rose: rgba(255, 92, 184, 0.42);
+  --hero-glow-cyan: rgba(61, 220, 255, 0.24);
+  --metric-success-a: #1f7a5a;
+  --metric-success-b: #5bd6a8;
+  --metric-success-tint: #e3f5ec;
+  --metric-success-label: #14604a;
+  --metric-progress-a: #365b72;
+  --metric-progress-b: #3ddcff;
+  --metric-progress-tint: #ddeffa;
+  --metric-progress-label: #254a63;
+  --metric-motivation-a: #d98bc4;
+  --metric-motivation-b: #ff5cb8;
+  --metric-motivation-tint: #fce4f0;
+  --metric-motivation-label: #86295f;
 }
 .auth-page h1,
 .auth-page h2,
 .auth-page h3,
-.dashboard-page h1,
-.dashboard-page h2,
-.dashboard-page h3 {
+.dashboard-page--patient h1,
+.dashboard-page--patient h2,
+.dashboard-page--patient h3 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
@@ -923,6 +967,23 @@ svg {
   --text-xl: 1.75rem;
   --text-2xl: 2rem;
   --text-3xl: clamp(2rem, 1.6vw + 1.25rem, 2.5rem);
+  position: relative;
+  background:
+    radial-gradient(900px 520px at 100% -10%, var(--page-glow-rose), transparent 62%),
+    radial-gradient(820px 520px at 0% 100%, var(--page-glow-sky), transparent 60%),
+    var(--surface-page);
+}
+.dashboard-page--patient .dashboard-page__sidebar {
+  background: linear-gradient(180deg, var(--sidebar-bg-a) 0%, var(--sidebar-bg-b) 100%);
+  border-right-color: var(--sidebar-border);
+}
+.dashboard-page--patient .dashboard-page__nav-item.is-active {
+  background: linear-gradient(90deg, var(--sidebar-active-a) 0%, var(--sidebar-active-b) 100%);
+  color: var(--accent-strong);
+  box-shadow: inset 3px 0 0 var(--color-orchid);
+}
+.dashboard-page--patient .dashboard-page__nav-item.is-active:hover {
+  background: linear-gradient(90deg, var(--sidebar-active-hover-a) 0%, var(--sidebar-active-hover-b) 100%);
 }
 
 .dashboard-page--patient .dashboard-page__nav-item {
