@@ -307,7 +307,7 @@ function PatientDashboard() {
           <div className="dashboard-page__tab-panel">
             <Card tone="navy" className="dashboard-page__hero dashboard-page__hero--welcome">
               <div className="dashboard-page__hero-copy">
-                <h1>Bienvenido, Paciente de ejemplo</h1>
+                <h1>Bienvenido, <span className="dashboard-page__hero-name">Paciente de ejemplo</span></h1>
                 <p>Tu espacio para gestionar citas, sentirte acompañado y ver tu progreso en salud mental.</p>
                 <div className="dashboard-page__hero-actions">
                   <Button variant="secondary" className="dashboard-page__hero-cta" aria-disabled="true">

@@ -1113,7 +1113,7 @@ svg {
 .dashboard-page--patient .dashboard-page__ambient-card .ambient-depth { height: 100%; }
 .dashboard-page--patient .dashboard-page__logout { margin-top: 0; }
 
-/* Bienvenida compacta: navy plano, sin visual 3D, maximo 260 px. */
+/* Bienvenida: degradado navy, brillos rosa/cian y nombre con acento decorativo. */
 .dashboard-page--patient .dashboard-page__hero--welcome {
   position: relative;
   overflow: hidden;
@@ -1122,6 +1122,11 @@ svg {
   align-items: center;
   padding: 20px;
   border-radius: 20px;
+  border: 1px solid rgba(151, 193, 221, 0.2);
+  background:
+    radial-gradient(420px 260px at 88% 12%, var(--hero-glow-rose), transparent 68%),
+    radial-gradient(340px 240px at 10% 88%, var(--hero-glow-cyan), transparent 70%),
+    linear-gradient(135deg, var(--hero-bg-a) 0%, var(--hero-bg-b) 100%);
 }
 .dashboard-page--patient .dashboard-page__hero-copy {
   position: relative;
@@ -1133,25 +1138,31 @@ svg {
 }
 .dashboard-page--patient .dashboard-page__hero-copy h1 {
   margin: 0;
-  color: var(--color-surface);
+  color: var(--hero-text);
   font-size: clamp(2rem, 1.2vw + 1.1rem, 2.25rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-weight: 700;
 }
-.dashboard-page--patient .dashboard-page__hero-copy p { color: var(--color-mist); font-size: 1rem; line-height: 1.5; margin: 0; max-width: 34rem; }
+.dashboard-page--patient .dashboard-page__hero-name {
+  background: linear-gradient(90deg, var(--hero-name-a) 0%, var(--hero-name-b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dashboard-page--patient .dashboard-page__hero-copy p { color: var(--hero-muted); font-size: 1rem; line-height: 1.5; margin: 0; max-width: 34rem; }
 .dashboard-page--patient .dashboard-page__hero-actions { margin-top: 4px; }
 .dashboard-page--patient .dashboard-page__hero-cta.ui-button[aria-disabled='true'] {
   min-height: 44px;
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(203, 217, 229, 0.42);
-  color: var(--color-surface);
+  color: var(--hero-text);
   font-weight: 600;
 }
 .dashboard-page--patient .dashboard-page__hero-cta.ui-button[aria-disabled='true']:hover {
   background: rgba(255, 255, 255, 0.2);
   border-color: rgba(203, 217, 229, 0.6);
-  color: var(--color-surface);
+  color: var(--hero-text);
 }
 .dashboard-page--patient .dashboard-page__hero--welcome :focus-visible {
   outline-color: var(--color-sky);
@@ -1159,12 +1170,15 @@ svg {
 
 /* Proxima sesion: tarjeta translucida dentro de la bienvenida. */
 .dashboard-page--patient .dashboard-page__next-session {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: 12px;
   padding: 16px;
-  border: 1px solid rgba(203, 217, 229, 0.28);
+  border: 1px solid rgba(203, 217, 229, 0.34);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
 }
 .dashboard-page--patient .dashboard-page__next-label {
   margin: 0;
