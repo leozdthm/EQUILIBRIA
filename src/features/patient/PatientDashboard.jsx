@@ -390,7 +390,7 @@ function PatientDashboard() {
           <div className="dashboard-page__tab-panel">
             <div className="dashboard-page__panel-head">
               <div>
-                <span className="dashboard-page__eyebrow">Nueva solicitud</span>
+                <span className="dashboard-page__eyebrow dashboard-page__eyebrow--pill">Nueva solicitud</span>
                 <h2 className="dashboard-page__section-title">Solicitar cita</h2>
                 <p className="dashboard-page__section-note">Cuéntanos brevemente cómo te sientes o el motivo de la consulta.</p>
               </div>
@@ -429,11 +429,10 @@ function PatientDashboard() {
                   Cuando envíes tu solicitud, la psicóloga revisará tu mensaje y te confirmará la fecha y el horario disponibles.
                 </p>
                 <ul className="dashboard-page__aside-list">
-                  <li><Icon name="checkCircle" size={16} /> La psicóloga confirmará la fecha y el horario disponibles.</li>
                   <li><Icon name="clock" size={16} /> La fecha queda como “Por confirmar” hasta ese momento.</li>
                   <li><Icon name="shield" size={16} /> Comparte solo la información que te sientas cómodo contando.</li>
                 </ul>
-                <p className="dashboard-page__aside-note">Datos de ejemplo en este prototipo.</p>
+                <Badge tone="example" className="dashboard-page__aside-note">Datos de ejemplo en este prototipo.</Badge>
               </Card>
             </div>
 
