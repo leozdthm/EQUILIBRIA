@@ -128,3 +128,4 @@ Inventario de nombres disponibles en `src/index.css`. Los valores y el motivo de
 
 ### Alias de compatibilidad
 Eliminados al terminar la Fase 5: `--bg-light`, `--bg-gradient`, `--primary-purple`, `--primary-purple-light`, `--primary-pink`, `--accent-cyan`, `--text-main`, `--text-heading`, `--text-secondary`, `--card-bg` y `--surface`. El inventario anterior ya no incluye alias temporales.
+- Neón: permitido como filete decorativo de hasta 5 px sobre superficies claras; el rosa/orquídea nunca se usa como texto sobre fondo claro.
