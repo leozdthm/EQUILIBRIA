@@ -7,7 +7,6 @@ import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from '../auth/useAuth';
 
-const AmbientDepth = lazy(() => import('../../shared/visuals/AmbientDepth'));
 const EquilibriumOrb = lazy(() => import('../../shared/visuals/EquilibriumOrb'));
 
 const TABS = [
@@ -538,11 +537,6 @@ function PatientDashboard() {
                 <Button variant="secondary" className="dashboard-page__soon-cta" disabled>
                   Unirse a la videollamada
                 </Button>
-              </div>
-              <div className="dashboard-page__soon-visual ambient-depth-slot" aria-hidden="true">
-                <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
-                  <AmbientDepth variant="patient" />
-                </Suspense>
               </div>
             </Card>
           </div>
