@@ -476,7 +476,7 @@ function PatientDashboard() {
                       <span className="dashboard-page__timeline-marker" aria-hidden="true">
                         <Icon name={statusIcon(app.status)} size={16} />
                       </span>
-                      <article className="ui-card ui-card--soft dashboard-page__appointment">
+                      <article className={`ui-card ui-card--soft dashboard-page__appointment dashboard-page__appointment--${statusTone(app.status)}`}>
                         <div className="dashboard-page__appointment-head">
                           <div>
                             <p className="dashboard-page__appointment-date">{app.date}</p>
@@ -506,7 +506,7 @@ function PatientDashboard() {
                       <span className="dashboard-page__timeline-marker" aria-hidden="true">
                         <Icon name={statusIcon(app.status)} size={16} />
                       </span>
-                      <article className="ui-card ui-card--soft dashboard-page__appointment">
+                      <article className={`ui-card ui-card--soft dashboard-page__appointment dashboard-page__appointment--${statusTone(app.status)}`}>
                         <div className="dashboard-page__appointment-head">
                           <div>
                             <p className="dashboard-page__appointment-date">{app.date}</p>
