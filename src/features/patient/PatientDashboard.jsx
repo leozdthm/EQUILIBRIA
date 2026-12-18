@@ -8,6 +8,7 @@ import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from '../auth/useAuth';
 
 const AmbientDepth = lazy(() => import('../../shared/visuals/AmbientDepth'));
+const EquilibriumOrb = lazy(() => import('../../shared/visuals/EquilibriumOrb'));
 
 const TABS = [
   { id: 'summary', label: 'Resumen', icon: 'dashboard' },
@@ -266,8 +267,8 @@ function PatientDashboard() {
         </nav>
 
         <div className="dashboard-page__ambient-card ambient-depth-slot" aria-hidden="true">
-          <Suspense fallback={<div className="ambient-depth ambient-depth--patient ambient-depth--fallback" aria-hidden="true" />}>
-            <AmbientDepth variant="patient" />
+          <Suspense fallback={<div className="eq-orb eq-orb--fallback" aria-hidden="true" />}>
+            <EquilibriumOrb />
           </Suspense>
         </div>
 

@@ -1101,16 +1101,17 @@ svg {
 /* Visual ambiental de la barra: solo panel paciente, fuera de la zona de datos. */
 .dashboard-page--patient .dashboard-page__ambient-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   width: 100%;
   max-width: 208px;
-  height: 176px;
+  min-height: 176px;
   margin-top: auto;
-  border: 1px solid rgba(151, 193, 221, 0.22);
-  border-radius: 20px;
-  background: var(--color-navy);
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
-.dashboard-page--patient .dashboard-page__ambient-card .ambient-depth { height: 100%; }
+.dashboard-page--patient .dashboard-page__ambient-card .ambient-depth,
+.dashboard-page--patient .dashboard-page__ambient-card .eq-orb { height: 100%; }
 .dashboard-page--patient .dashboard-page__logout { margin-top: 0; }
 
 /* Bienvenida: degradado navy, brillos rosa/cian y nombre con acento decorativo. */
