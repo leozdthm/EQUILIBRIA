@@ -2383,3 +2383,130 @@ svg {
   display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5);
   color: var(--text-muted); font-size: var(--text-sm); line-height: 1.5;
 }
+
+/* Commit 2 del panel de la psicóloga: Agenda con rejilla ARIA, filtros y formulario en memoria. */
+.dashboard-page--psychologist .ui-button { min-height: 44px; }
+.dashboard-page--psychologist .psych-agenda-toolbar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-4); margin-top: var(--space-5);
+}
+.dashboard-page--psychologist .psych-agenda-toolbar__group {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); min-width: 0;
+}
+.dashboard-page--psychologist .psych-view-switch { display: inline-flex; gap: var(--space-2); }
+.dashboard-page--psychologist .psych-view-switch .ui-button { min-height: 44px; }
+.dashboard-page--psychologist .psych-filter { display: grid; gap: var(--space-1); min-width: 168px; }
+.dashboard-page--psychologist .psych-filter label {
+  color: var(--text-muted); font-size: var(--text-xs); font-weight: var(--weight-semibold);
+}
+.dashboard-page--psychologist .psych-filter select,
+.dashboard-page--psychologist .psych-form input,
+.dashboard-page--psychologist .psych-form select {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--field-outline);
+  border-radius: var(--radius-sm); background: var(--field-bg); color: var(--text);
+  font-family: inherit; font-size: var(--text-sm); font-weight: var(--weight-regular);
+}
+.dashboard-page--psychologist .psych-filter select:focus-visible,
+.dashboard-page--psychologist .psych-form input:focus-visible,
+.dashboard-page--psychologist .psych-form select:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--field-focus-ring);
+}
+.dashboard-page--psychologist .psych-form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4); margin-top: var(--space-5); padding: var(--space-5);
+  border: 1px solid var(--accent-soft); border-radius: var(--radius-md); background: var(--surface-soft);
+}
+.dashboard-page--psychologist .psych-form .ui-field { min-width: 0; }
+.dashboard-page--psychologist .psych-form-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); grid-column: 1 / -1;
+}
+.dashboard-page--psychologist .psych-form-actions .ui-button { min-height: 44px; }
+
+.dashboard-page--psychologist .psych-calendar-wrap { display: grid; gap: var(--space-3); margin-top: var(--space-5); min-width: 0; }
+.dashboard-page--psychologist .psych-calendar-title {
+  margin: 0; color: var(--text); font-size: var(--text-base); font-weight: var(--weight-bold); text-transform: capitalize;
+}
+.dashboard-page--psychologist .psych-week { min-width: 0; }
+.dashboard-page--psychologist .psych-week__mobile { display: none; }
+.dashboard-page--psychologist .psych-calendar { display: grid; gap: var(--space-2); min-width: 0; overflow: hidden; }
+.dashboard-page--psychologist .psych-calendar__head,
+.dashboard-page--psychologist .psych-calendar__row {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; min-width: 0;
+}
+.dashboard-page--psychologist .psych-calendar__head {
+  color: var(--text-muted); font-size: var(--text-xs); font-weight: var(--weight-semibold); text-align: center;
+}
+.dashboard-page--psychologist .psych-calendar__head span { overflow: hidden; text-overflow: ellipsis; }
+.dashboard-page--psychologist .psych-calendar__cell {
+  position: relative; display: grid; align-content: start; gap: 4px; min-width: 0; min-height: 44px;
+  padding: 8px 6px; border: 1px solid var(--field-outline); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); text-align: left; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.dashboard-page--psychologist .psych-calendar__cell:hover { border-color: var(--accent); background: var(--surface-soft); }
+.dashboard-page--psychologist .psych-calendar__cell:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+.dashboard-page--psychologist .psych-calendar__cell[aria-selected='true'] {
+  border: 2px solid var(--accent); background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--surface);
+}
+.dashboard-page--psychologist .psych-calendar__cell.is-outside { opacity: 0.55; }
+.dashboard-page--psychologist .psych-calendar__cell[aria-current='date'] .psych-calendar__day {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.dashboard-page--psychologist .psych-calendar__day {
+  padding-right: 14px; color: var(--text); font-size: var(--text-sm);
+  font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.dashboard-page--psychologist .psych-calendar__selected {
+  position: absolute; top: 4px; right: 4px; display: inline-grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: var(--surface);
+}
+.dashboard-page--psychologist .psych-calendar__events { display: flex; flex-wrap: wrap; gap: 3px; }
+.dashboard-page--psychologist .psych-calendar__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--status-done); }
+.dashboard-page--psychologist .psych-calendar__dot--success { background: var(--metric-success-a); }
+.dashboard-page--psychologist .psych-calendar__dot--warning { background: var(--status-pending); }
+.dashboard-page--psychologist .psych-calendar__dot--info { background: var(--accent); }
+.dashboard-page--psychologist .psych-calendar__dot--neutral { background: var(--status-done); }
+.dashboard-page--psychologist .psych-calendar__count {
+  overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); line-height: 1.3;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.dashboard-page--psychologist .psych-calendar--month .psych-calendar__cell { min-height: 64px; }
+
+.dashboard-page--psychologist .psych-day-chip {
+  flex: 1 0 auto; display: grid; place-items: center; gap: 4px; min-width: 64px; min-height: 56px;
+  padding: 6px 8px; border: 1px solid var(--field-outline); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font-family: inherit;
+  font-size: var(--text-sm); font-weight: var(--weight-semibold);
+}
+.dashboard-page--psychologist .psych-day-chip[aria-pressed='true'] {
+  border: 2px solid var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--surface);
+}
+.dashboard-page--psychologist .psych-day-chip__state {
+  display: inline-flex; align-items: center; gap: 2px; color: var(--accent);
+  font-size: var(--text-xs); font-weight: var(--weight-bold);
+}
+
+.dashboard-page--psychologist .psych-day-detail { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+.dashboard-page--psychologist .psych-empty-day {
+  margin: 0; padding: var(--space-4); border: 1px dashed var(--field-outline);
+  border-radius: var(--radius-sm); color: var(--text-muted); font-size: var(--text-sm);
+}
+.dashboard-page--psychologist .psych-appointment-detail {
+  margin: 0; padding: var(--space-3); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm); background: var(--surface-soft);
+  color: var(--text-muted); font-size: var(--text-sm); line-height: 1.5;
+}
+.dashboard-page--psychologist .psych-day-detail .dashboard-page__notice { margin-top: var(--space-2); }
+
+@media (max-width: 699px) {
+  .dashboard-page--psychologist .psych-calendar--week { display: none; }
+  .dashboard-page--psychologist .psych-week__mobile {
+    display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 4px;
+  }
+  .dashboard-page--psychologist .psych-calendar--month .psych-calendar__cell { min-height: 44px; padding: 4px; }
+  .dashboard-page--psychologist .psych-calendar--month .psych-calendar__count { display: none; }
+  .dashboard-page--psychologist .psych-form { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
+}

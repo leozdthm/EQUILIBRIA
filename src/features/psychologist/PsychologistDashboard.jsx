@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Badge from '../../shared/components/Badge';
 import Button from '../../shared/components/Button';
 import Card from '../../shared/components/Card';
+import Field from '../../shared/components/Field';
 import Icon from '../../shared/components/Icon';
 import logo from '../../shared/assets/logo.jpeg';
 import { useAuth } from '../auth/useAuth';
@@ -23,6 +24,16 @@ const VIRTUAL_CARDS = [
   { id: 'settings', title: 'Configuración', detail: 'Audio, cámara y privacidad', icon: 'settings' },
 ];
 
+const STATUS_OPTIONS = [
+  { id: 'all', label: 'Todos los estados' },
+  { id: 'Confirmada', label: 'Confirmada' },
+  { id: 'Pendiente', label: 'Pendiente' },
+  { id: 'Solicitada', label: 'Solicitada' },
+  { id: 'Completada', label: 'Completada' },
+];
+
+const WEEKDAY_LABELS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
 function toISODate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -35,6 +46,53 @@ function relativeDate(offsetDays) {
   date.setHours(12, 0, 0, 0);
   date.setDate(date.getDate() + offsetDays);
   return toISODate(date);
+}
+
+function parseISODate(iso) {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day, 12, 0, 0, 0);
+}
+
+function addDays(date, days) {
+  const next = new Date(date);
+  next.setDate(next.getDate() + days);
+  return next;
+}
+
+function addMonths(date, months) {
+  const next = new Date(date);
+  const day = next.getDate();
+  next.setDate(1);
+  next.setMonth(next.getMonth() + months);
+  const lastDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+  next.setDate(Math.min(day, lastDay));
+  return next;
+}
+
+function startOfWeek(date) {
+  return addDays(date, -((date.getDay() + 6) % 7));
+}
+
+function formatLongDate(date) {
+  return new Intl.DateTimeFormat('es-CO', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(date);
+}
+
+function formatMonthTitle(date) {
+  return new Intl.DateTimeFormat('es-CO', {
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+}
+
+function formatTime(value) {
+  const [hours, minutes] = value.split(':').map(Number);
+  const suffix = hours >= 12 ? 'PM' : 'AM';
+  const hour = hours % 12 || 12;
+  return `${hour}:${String(minutes).padStart(2, '0')} ${suffix}`;
 }
 
 const INITIAL_APPOINTMENTS = [
@@ -67,8 +125,25 @@ function PsychologistDashboard() {
   const { user, logout } = useAuth();
   const [activeTab, setActiveTab] = useState('home');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [appointments] = useState(INITIAL_APPOINTMENTS);
+  const [appointments, setAppointments] = useState(INITIAL_APPOINTMENTS);
   const [notice, setNotice] = useState('');
+
+  const [calendarView, setCalendarView] = useState('week');
+  const [anchorDate, setAnchorDate] = useState(() => parseISODate(relativeDate(0)));
+  const [selectedDate, setSelectedDate] = useState(() => relativeDate(0));
+  const [focusedDate, setFocusedDate] = useState(() => relativeDate(0));
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [expandedAppointment, setExpandedAppointment] = useState(null);
+  const [isNewOpen, setIsNewOpen] = useState(false);
+  const [agendaNotice, setAgendaNotice] = useState('');
+  const [newAppointment, setNewAppointment] = useState({
+    date: relativeDate(0),
+    time: '09:00',
+    type: 'Virtual',
+    patient: 'Paciente de ejemplo 06',
+  });
+  const cellRefs = useRef({});
+  const shouldFocusCell = useRef(false);
   const [requests, setRequests] = useState([
     { id: 1, patient: 'paciente-ejemplo-1@ejemplo.com', reason: 'Solicitud urgente de ejemplo. Sin detalles clínicos. Datos ficticios.', date: relativeDate(-1), urgency: 'high' },
     { id: 2, patient: 'paciente-ejemplo-2@ejemplo.com', reason: 'Solicitud de seguimiento general. Sin detalles clínicos. Datos ficticios.', date: relativeDate(-2), urgency: 'medium' },
@@ -110,6 +185,174 @@ function PsychologistDashboard() {
   const handleAction = (id, action) => {
     setNotice(`${action} registrado para la solicitud ${id} en este prototipo. Sin cambios fuera de memoria.`);
     setRequests(requests.filter((req) => req.id !== id));
+  };
+
+  const weekStart = useMemo(() => startOfWeek(anchorDate), [anchorDate]);
+  const weekDates = useMemo(
+    () => Array.from({ length: 7 }, (_, index) => addDays(weekStart, index)),
+    [weekStart],
+  );
+  const monthDates = useMemo(() => {
+    const first = new Date(anchorDate.getFullYear(), anchorDate.getMonth(), 1, 12);
+    const gridStart = startOfWeek(first);
+    return Array.from({ length: 42 }, (_, index) => addDays(gridStart, index));
+  }, [anchorDate]);
+
+  useEffect(() => {
+    if (!shouldFocusCell.current) return;
+    const cell = cellRefs.current[focusedDate];
+    if (cell) cell.focus();
+    shouldFocusCell.current = false;
+  }, [focusedDate, calendarView, anchorDate]);
+
+  const matchesFilter = (appointment) => (
+    statusFilter === 'all' || appointment.status === statusFilter
+  );
+
+  const appointmentsFor = (isoDate) => appointments.filter(
+    (appointment) => appointment.date === isoDate && matchesFilter(appointment),
+  );
+
+  const selectDay = (date) => {
+    const iso = toISODate(date);
+    setSelectedDate(iso);
+    setFocusedDate(iso);
+  };
+
+  const focusDay = (date) => {
+    const iso = toISODate(date);
+    setFocusedDate(iso);
+    shouldFocusCell.current = true;
+    if (calendarView === 'week') {
+      setAnchorDate(date);
+    } else if (
+      date.getMonth() !== anchorDate.getMonth()
+      || date.getFullYear() !== anchorDate.getFullYear()
+    ) {
+      setAnchorDate(date);
+    }
+  };
+
+  const handleCalendarKeyDown = (event) => {
+    const current = parseISODate(focusedDate);
+    let next = null;
+
+    if (event.key === 'ArrowLeft') next = addDays(current, -1);
+    else if (event.key === 'ArrowRight') next = addDays(current, 1);
+    else if (event.key === 'ArrowUp') next = addDays(current, -7);
+    else if (event.key === 'ArrowDown') next = addDays(current, 7);
+    else if (event.key === 'Home') next = startOfWeek(current);
+    else if (event.key === 'End') next = addDays(startOfWeek(current), 6);
+    else if (event.key === 'PageUp') next = addMonths(current, -1);
+    else if (event.key === 'PageDown') next = addMonths(current, 1);
+    else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setSelectedDate(focusedDate);
+      return;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    focusDay(next);
+  };
+
+  const shiftPeriod = (direction) => {
+    const current = parseISODate(focusedDate);
+    const nextFocus = calendarView === 'week'
+      ? addDays(current, 7 * direction)
+      : addMonths(current, direction);
+    setFocusedDate(toISODate(nextFocus));
+    setSelectedDate(toISODate(
+      calendarView === 'week'
+        ? nextFocus
+        : addMonths(parseISODate(selectedDate), direction),
+    ));
+    if (calendarView === 'week') setAnchorDate(nextFocus);
+    else setAnchorDate(addMonths(anchorDate, direction));
+  };
+
+  const goToToday = () => {
+    const today = relativeDate(0);
+    setSelectedDate(today);
+    setFocusedDate(today);
+    setAnchorDate(parseISODate(today));
+  };
+
+  const switchCalendarView = (view) => {
+    setCalendarView(view);
+    setAnchorDate(parseISODate(focusedDate));
+    setSelectedDate(focusedDate);
+  };
+
+  const registerAppointment = (event) => {
+    event.preventDefault();
+    const timeLabel = formatTime(newAppointment.time);
+    const entry = {
+      id: Date.now(),
+      patient: newAppointment.patient,
+      date: newAppointment.date,
+      time: newAppointment.time,
+      timeLabel,
+      type: newAppointment.type,
+      status: 'Solicitada',
+    };
+    setAppointments((previous) => [...previous, entry]);
+    setAgendaNotice(`Cita ficticia registrada el ${newAppointment.date} a las ${timeLabel}. Solo en memoria.`);
+    setSelectedDate(newAppointment.date);
+    setFocusedDate(newAppointment.date);
+    setAnchorDate(parseISODate(newAppointment.date));
+    setExpandedAppointment(null);
+    setIsNewOpen(false);
+  };
+
+  const renderCalendarCell = (date, isOutside = false) => {
+    const iso = toISODate(date);
+    const dayAppointments = appointmentsFor(iso);
+    const isSelected = iso === selectedDate;
+    const isToday = iso === relativeDate(0);
+    const isFocused = iso === focusedDate;
+    const countLabel = `${dayAppointments.length} ${dayAppointments.length === 1 ? 'cita' : 'citas'}`;
+
+    return (
+      <div
+        key={iso}
+        data-date={iso}
+        role="gridcell"
+        aria-selected={isSelected}
+        aria-current={isToday ? 'date' : undefined}
+        aria-label={`${formatLongDate(date)}. ${countLabel}${isSelected ? '. Seleccionado' : ''}.`}
+        tabIndex={isFocused ? 0 : -1}
+        ref={(node) => {
+          if (node) cellRefs.current[iso] = node;
+          else delete cellRefs.current[iso];
+        }}
+        onFocus={() => setFocusedDate(iso)}
+        onClick={() => selectDay(date)}
+        onKeyDown={handleCalendarKeyDown}
+        className={`psych-calendar__cell ${isSelected ? 'is-selected' : ''} ${isOutside ? 'is-outside' : ''}`}
+      >
+        <span className="psych-calendar__day">{date.getDate()}</span>
+        {isSelected && (
+          <span className="psych-calendar__selected" aria-hidden="true">
+            <Icon name="check" size={12} />
+          </span>
+        )}
+        {dayAppointments.length > 0 && (
+          <span className="psych-calendar__events" aria-hidden="true">
+            {dayAppointments.slice(0, 3).map((appointment) => (
+              <i
+                key={appointment.id}
+                className={`psych-calendar__dot psych-calendar__dot--${appointmentTone(appointment.status)}`}
+              />
+            ))}
+          </span>
+        )}
+        <span className="psych-calendar__count">
+          {dayAppointments.length === 0 ? 'Sin citas' : countLabel}
+        </span>
+      </div>
+    );
   };
 
   return (
@@ -286,12 +529,267 @@ function PsychologistDashboard() {
             <Card>
               <div className="dashboard-page__panel-head">
                 <div>
-                  <span className="dashboard-page__eyebrow">Agenda</span>
+                  <span className="dashboard-page__eyebrow">Calendario de sesiones</span>
                   <h2 className="dashboard-page__section-title">Agenda</h2>
-                  <p className="dashboard-page__section-note">Próximamente.</p>
+                  <p className="dashboard-page__section-note">
+                    Semana y mes con datos ficticios. Usa las flechas para moverte por las fechas.
+                  </p>
                 </div>
                 <Badge tone="example" className="dashboard-page__example-pill">Datos ficticios</Badge>
               </div>
+
+              <div className="psych-agenda-toolbar">
+                <div className="psych-agenda-toolbar__group">
+                  <div className="psych-view-switch" role="group" aria-label="Vista del calendario">
+                    <Button
+                      variant={calendarView === 'week' ? 'primary' : 'secondary'}
+                      size="sm"
+                      aria-pressed={calendarView === 'week'}
+                      onClick={() => switchCalendarView('week')}
+                    >
+                      Semana
+                    </Button>
+                    <Button
+                      variant={calendarView === 'month' ? 'primary' : 'secondary'}
+                      size="sm"
+                      aria-pressed={calendarView === 'month'}
+                      onClick={() => switchCalendarView('month')}
+                    >
+                      Mes
+                    </Button>
+                  </div>
+                  <div className="psych-agenda-toolbar__group">
+                    <Button variant="secondary" size="sm" aria-label="Periodo anterior" onClick={() => shiftPeriod(-1)}>
+                      <Icon name="arrowLeft" size={16} /> Anterior
+                    </Button>
+                    <Button variant="secondary" size="sm" onClick={goToToday}>Hoy</Button>
+                    <Button variant="secondary" size="sm" onClick={() => shiftPeriod(1)}>
+                      Siguiente <Icon name="arrowRight" size={16} />
+                    </Button>
+                  </div>
+                </div>
+                <div className="psych-agenda-toolbar__group">
+                  <div className="psych-filter">
+                    <label htmlFor="filtro-estado-agenda">Filtrar por estado</label>
+                    <select
+                      id="filtro-estado-agenda"
+                      value={statusFilter}
+                      onChange={(event) => setStatusFilter(event.target.value)}
+                    >
+                      {STATUS_OPTIONS.map((option) => (
+                        <option key={option.id} value={option.id}>{option.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <Button size="sm" aria-expanded={isNewOpen} onClick={() => setIsNewOpen(!isNewOpen)}>
+                    <Icon name="plus" size={16} /> Nueva cita
+                  </Button>
+                </div>
+              </div>
+
+              {isNewOpen && (
+                <form className="psych-form" onSubmit={registerAppointment} aria-label="Formulario de nueva cita ficticia">
+                  <Field label="Fecha" required>
+                    <input
+                      type="date"
+                      value={newAppointment.date}
+                      min={relativeDate(-365)}
+                      max={relativeDate(365)}
+                      onChange={(event) => setNewAppointment({ ...newAppointment, date: event.target.value })}
+                      required
+                    />
+                  </Field>
+                  <Field label="Hora" required>
+                    <input
+                      type="time"
+                      value={newAppointment.time}
+                      onChange={(event) => setNewAppointment({ ...newAppointment, time: event.target.value })}
+                      required
+                    />
+                  </Field>
+                  <Field label="Tipo">
+                    <select
+                      value={newAppointment.type}
+                      onChange={(event) => setNewAppointment({ ...newAppointment, type: event.target.value })}
+                    >
+                      <option value="Virtual">Virtual</option>
+                      <option value="Presencial">Presencial</option>
+                    </select>
+                  </Field>
+                  <Field label="Paciente ficticio" hint="No corresponde a una persona real.">
+                    <select
+                      value={newAppointment.patient}
+                      onChange={(event) => setNewAppointment({ ...newAppointment, patient: event.target.value })}
+                    >
+                      {patients.map((patient) => (
+                        <option key={patient.id} value={patient.name}>{patient.name}</option>
+                      ))}
+                      <option value="Paciente de ejemplo 06">Paciente de ejemplo 06</option>
+                    </select>
+                  </Field>
+                  <div className="psych-form-actions">
+                    <Button type="submit" size="sm"><Icon name="calendarCheck" size={16} /> Guardar cita</Button>
+                    <Button type="button" variant="secondary" size="sm" onClick={() => setIsNewOpen(false)}>Cancelar</Button>
+                    <Badge tone="example">Solo en memoria</Badge>
+                  </div>
+                </form>
+              )}
+
+              <div className="psych-calendar-wrap">
+                <p className="psych-calendar-title" id="titulo-calendario">
+                  {calendarView === 'week'
+                    ? `Semana del ${formatLongDate(weekStart)}`
+                    : formatMonthTitle(anchorDate)}
+                </p>
+                {calendarView === 'week' ? (
+                  <div className="psych-week">
+                    <div
+                      role="grid"
+                      aria-labelledby="titulo-calendario"
+                      className="psych-calendar psych-calendar--week"
+                    >
+                      <div role="rowgroup">
+                        <div role="row" className="psych-calendar__head">
+                          {weekDates.map((date) => (
+                            <span role="columnheader" key={toISODate(date)}>
+                              {WEEKDAY_LABELS[(date.getDay() + 6) % 7]}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div role="rowgroup">
+                        <div role="row" className="psych-calendar__row">
+                          {weekDates.map((date) => renderCalendarCell(date))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="psych-week__mobile" aria-label="Días de la semana">
+                      {weekDates.map((date) => {
+                        const iso = toISODate(date);
+                        const isSelected = iso === selectedDate;
+                        return (
+                          <button
+                            type="button"
+                            key={iso}
+                            className={`psych-day-chip ${isSelected ? 'is-selected' : ''}`}
+                            aria-pressed={isSelected}
+                            onClick={() => selectDay(date)}
+                          >
+                            <span>{WEEKDAY_LABELS[(date.getDay() + 6) % 7]} {date.getDate()}</span>
+                            {isSelected && (
+                              <span className="psych-day-chip__state">
+                                <Icon name="check" size={14} /> Seleccionado
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    role="grid"
+                    aria-labelledby="titulo-calendario"
+                    className="psych-calendar psych-calendar--month"
+                  >
+                    <div role="rowgroup">
+                      <div role="row" className="psych-calendar__head">
+                        {WEEKDAY_LABELS.map((label) => (
+                          <span role="columnheader" key={label}>{label}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <div role="rowgroup">
+                      {Array.from({ length: 6 }, (_, weekIndex) => (
+                        <div role="row" className="psych-calendar__row" key={weekIndex}>
+                          {monthDates.slice(weekIndex * 7, weekIndex * 7 + 7).map((date) => (
+                            renderCalendarCell(
+                              date,
+                              date.getMonth() !== anchorDate.getMonth()
+                              || date.getFullYear() !== anchorDate.getFullYear(),
+                            )
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <section className="psych-day-detail" aria-labelledby="detalle-dia">
+                <div className="dashboard-page__panel-head">
+                  <div>
+                    <span className="dashboard-page__eyebrow">Detalle del día</span>
+                    <h3 id="detalle-dia" className="dashboard-page__section-title">
+                      {formatLongDate(parseISODate(selectedDate))}
+                    </h3>
+                    <p className="dashboard-page__section-note">
+                      {appointmentsFor(selectedDate).length} {appointmentsFor(selectedDate).length === 1 ? 'cita' : 'citas'} de ejemplo. Datos ficticios.
+                    </p>
+                  </div>
+                </div>
+                {appointmentsFor(selectedDate).length === 0 ? (
+                  <p className="psych-empty-day">No hay citas para este día en el prototipo.</p>
+                ) : (
+                  <div className="dashboard-page__list">
+                    {appointmentsFor(selectedDate).map((appointment) => (
+                      <article
+                        key={appointment.id}
+                        className={`ui-card dashboard-page__appointment dashboard-page__timeline-item--${appointmentTone(appointment.status)}`}
+                      >
+                        <div className="dashboard-page__appointment-head">
+                          <div>
+                            <p className="dashboard-page__appointment-date">{appointment.patient}</p>
+                            <p className="dashboard-page__appointment-meta">
+                              {appointment.timeLabel} · {appointment.type}
+                            </p>
+                          </div>
+                          <Badge tone={appointmentTone(appointment.status)} icon={appointmentIcon(appointment.status)}>
+                            {appointment.status}
+                          </Badge>
+                        </div>
+                        <div className="dashboard-page__button-row psych-appointment-actions">
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            aria-expanded={expandedAppointment === appointment.id}
+                            onClick={() => setExpandedAppointment(
+                              expandedAppointment === appointment.id ? null : appointment.id,
+                            )}
+                          >
+                            <Icon name="clipboard" size={16} /> Ver detalle
+                          </Button>
+                          <Badge tone="example">Próximamente</Badge>
+                          <Button variant="secondary" size="sm" aria-disabled="true">
+                            <Icon name="video" size={16} /> Iniciar videollamada
+                          </Button>
+                        </div>
+                        {expandedAppointment === appointment.id && (
+                          <p className="psych-appointment-detail">
+                            Cita ficticia de tipo {appointment.type}, registrada a las {appointment.timeLabel}. Sin datos clínicos ni información real.
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              {agendaNotice && (
+                <div className="dashboard-page__notice" role="status">
+                  <span className="dashboard-page__notice-icon"><Icon name="checkCircle" size={20} /></span>
+                  <p>{agendaNotice}</p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="dashboard-page__notice-close"
+                    aria-label="Cerrar confirmación"
+                    onClick={() => setAgendaNotice('')}
+                  >
+                    <Icon name="x" size={18} />
+                  </Button>
+                </div>
+              )}
             </Card>
           </div>
         )}
